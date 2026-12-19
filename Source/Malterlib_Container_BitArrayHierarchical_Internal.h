@@ -41,15 +41,15 @@ namespace NMib::NContainer::NPrivate
 
 		aint f_FindUpperBound(umint _StartBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		static constexpr bool mc_bIsRoot = (t_nBitsInternal <= t_nBitsPerEntry);
 		static constexpr bool mc_bIsFirstLevel = t_nBitsInternal == t_nBits;

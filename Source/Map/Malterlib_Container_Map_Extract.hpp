@@ -30,7 +30,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
 	template <typename tf_FOnNode>
-	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_ExtractAll(tf_FOnNode &&_fOnNode)
+	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_ExtractAll(DMibRunsGivenFunctionInPlace tf_FOnNode &&_fOnNode)
 	{
 		mp_Tree.f_DeleteAll
 			(

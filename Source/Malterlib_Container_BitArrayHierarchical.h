@@ -43,14 +43,14 @@ namespace NMib::NContainer
 		bool f_IsFullyFree() const;
 
 		template <typename tf_CFunctor>
-		void f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
+		void f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
 		template <typename tf_CFunctor>
-		void f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
+		void f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
+		void f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
 		template <typename tf_CFunctor>
-		void f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
+		void f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit = 0, umint _EndBit = t_nBits) const;
 
 	private:
 		static constexpr aint mcp_BitsPerEntry = sizeof(CEntryType) * 8;

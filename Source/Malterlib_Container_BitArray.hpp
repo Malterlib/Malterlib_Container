@@ -558,7 +558,7 @@ namespace NMib::NContainer
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArray<t_nBits>::f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArray<t_nBits>::f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		DMibFastCheck(_StartBit < _EndBit);
 		DMibFastCheck(_EndBit <= t_nBits);
@@ -596,7 +596,7 @@ namespace NMib::NContainer
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArray<t_nBits>::f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArray<t_nBits>::f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		DMibFastCheck(_StartBit < _EndBit);
 		DMibFastCheck(_EndBit <= t_nBits);
@@ -636,7 +636,7 @@ namespace NMib::NContainer
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArray<t_nBits>::f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArray<t_nBits>::f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		DMibFastCheck(_StartBit < _EndBit);
 		DMibFastCheck(_EndBit <= t_nBits);
@@ -731,7 +731,7 @@ namespace NMib::NContainer
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArray<t_nBits>::f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArray<t_nBits>::f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		DMibFastCheck(_StartBit < _EndBit);
 		DMibFastCheck(_EndBit <= t_nBits);

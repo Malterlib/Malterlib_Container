@@ -111,28 +111,28 @@ namespace NMib::NContainer
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArrayHierarchical<t_nBits>::f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayHierarchical<t_nBits>::f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumFreeBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArrayHierarchical<t_nBits>::f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayHierarchical<t_nBits>::f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumFreeBitRanges(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArrayHierarchical<t_nBits>::f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayHierarchical<t_nBits>::f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumSetBitRanges(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits>
 	template <typename tf_CFunctor>
-	void TCBitArrayHierarchical<t_nBits>::f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayHierarchical<t_nBits>::f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumSetBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}

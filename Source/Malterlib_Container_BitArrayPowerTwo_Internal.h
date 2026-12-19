@@ -45,13 +45,13 @@ namespace NMib::NContainer::NPrivate
 		aint f_FindUpperBound(umint _StartBit) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		template <bool tf_bValue>
 		void f_SetBit(umint _Level, umint _Bit);
@@ -69,14 +69,14 @@ namespace NMib::NContainer::NPrivate
 		bool f_IsFullyFree(umint _Level) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumFreeBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumFreeBitRanges(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumFreeBitRanges(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		template <typename tf_CFunctor>
-		void f_EnumSetBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 		template <typename tf_CFunctor>
-		void f_EnumSetBitRanges(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
+		void f_EnumSetBitRanges(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const;
 
 		static constexpr bool mc_bIsFirstLevel = t_nBitsInternal == t_nBits;
 		static constexpr bool mc_bIsLastLevelCalc = false;

@@ -250,7 +250,13 @@ namespace NMib::NContainer::NPrivate
 
 	template <umint t_nBits, umint t_nBitsInternal, umint t_nLevel, template <umint t_nBits2> class t_TCBitArray, umint t_nMaxLevels, bool t_bLast>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwoInternalArray<t_nBits, t_nBitsInternal, t_nLevel, t_TCBitArray, t_nMaxLevels, t_bLast>::f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwoInternalArray<t_nBits, t_nBitsInternal, t_nLevel, t_TCBitArray, t_nMaxLevels, t_bLast>::f_EnumSetBits
+		(
+			DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor
+			, umint _StartBit
+			, umint _EndBit
+		)
+		const
 	{
 		return m_Bits.f_EnumSetBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}

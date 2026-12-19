@@ -95,42 +95,42 @@ namespace NMib::NContainer
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit) const
 	{
 		mp_Bits.f_EnumFreeBits(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, t_nBits >> _Level);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBitRanges(umint _Level, tf_CFunctor &&_Functor, umint _StartBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBitRanges(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit) const
 	{
 		mp_Bits.f_EnumFreeBitRanges(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, t_nBits >> _Level);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBitRanges(umint _Level, tf_CFunctor &&_Functor, umint _StartBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBitRanges(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit) const
 	{
 		mp_Bits.f_EnumSetBitRanges(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, t_nBits >> _Level);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumFreeBits(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit) const
 	{
 		mp_Bits.f_EnumSetBits(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, t_nBits >> _Level);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(umint _Level, tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(umint _Level, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumSetBits(_Level, fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
@@ -198,28 +198,28 @@ namespace NMib::NContainer
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumFreeBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumFreeBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumFreeBitRanges(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBitRanges(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBitRanges(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumSetBitRanges(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
 
 	template <umint t_nBits, umint t_nMaxLevels, template <umint t_nBits2> class t_TCBitArray>
 	template <typename tf_CFunctor>
-	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	void TCBitArrayPowerTwo<t_nBits, t_nMaxLevels, t_TCBitArray>::f_EnumSetBits(DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
 	{
 		mp_Bits.f_EnumSetBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}

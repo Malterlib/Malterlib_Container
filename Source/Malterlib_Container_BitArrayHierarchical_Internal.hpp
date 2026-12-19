@@ -190,7 +190,13 @@ namespace NMib::NContainer::NPrivate
 
 	template <umint t_nBitsPerEntry, umint t_nBits, umint t_nBitsInternal, bool t_bLast>
 	template <typename tf_CFunctor>
-	inline_small void TCBitArrayHierarchicalInternalArray<t_nBitsPerEntry, t_nBits, t_nBitsInternal, t_bLast>::f_EnumFreeBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	inline_small void TCBitArrayHierarchicalInternalArray<t_nBitsPerEntry, t_nBits, t_nBitsInternal, t_bLast>::f_EnumFreeBits
+		(
+			DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor
+			, umint _StartBit
+			, umint _EndBit
+		)
+		const
 	{
 		return m_Bits.f_EnumFreeBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}
@@ -223,7 +229,13 @@ namespace NMib::NContainer::NPrivate
 
 	template <umint t_nBitsPerEntry, umint t_nBits, umint t_nBitsInternal, bool t_bLast>
 	template <typename tf_CFunctor>
-	inline_small void TCBitArrayHierarchicalInternalArray<t_nBitsPerEntry, t_nBits, t_nBitsInternal, t_bLast>::f_EnumSetBits(tf_CFunctor &&_Functor, umint _StartBit, umint _EndBit) const
+	inline_small void TCBitArrayHierarchicalInternalArray<t_nBitsPerEntry, t_nBits, t_nBitsInternal, t_bLast>::f_EnumSetBits
+		(
+			DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor
+			, umint _StartBit
+			, umint _EndBit
+		)
+		const
 	{
 		return m_Bits.f_EnumSetBits(fg_Forward<tf_CFunctor>(_Functor), _StartBit, _EndBit);
 	}

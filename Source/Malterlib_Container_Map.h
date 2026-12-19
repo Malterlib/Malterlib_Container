@@ -395,7 +395,7 @@ namespace NMib::NContainer
 		CNodeHandle f_Extract(DMibCastsAwayConst CUserData *_pData);
 
 		template <typename tf_FOnNode>
-		void f_ExtractAll(tf_FOnNode &&_fOnNode);
+		void f_ExtractAll(DMibRunsGivenFunctionInPlace tf_FOnNode &&_fOnNode);
 
 		void f_ExtractAndInsert(TCMap &_Map, DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
