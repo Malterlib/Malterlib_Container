@@ -427,11 +427,11 @@ namespace NMib::NContainer
 		template <typename tf_FCompare>
 		void fp_QuickSort(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare);
 
-		t_CData *fp_MakeRoomBegin(umint _Len);
+		DMibReturnsPart() t_CData *fp_MakeRoomBegin(umint _Len);
 		void fp_MakeRoomBeginUndo(umint _Len);
-		t_CData *fp_MakeRoomMiddle(umint _iStart, umint _Len);
+		DMibReturnsPart() t_CData *fp_MakeRoomMiddle(umint _iStart, umint _Len);
 		void fp_MakeRoomMiddleUndo(umint _iStart, umint _Len);
-		t_CData *fp_MakeRoom(umint _Len);
+		DMibReturnsPart() t_CData *fp_MakeRoom(umint _Len);
 		t_CData *fp_MakeNewRoom(umint _Len);
 
 		static inline_small void fsp_CheckBounds(umint _Len, umint _Position);
@@ -442,10 +442,10 @@ namespace NMib::NContainer
 		template <typename tf_CIteratorData>
 		umint fp_GetIteratorPos(TCVectorIterator<tf_CIteratorData> const &_iIter) const;
 
-		inline_never t_CData &fp_Insert();
+		DMibReturnsPart() inline_never t_CData &fp_Insert();
 		template <typename tf_CType, typename ...tfp_CParams>
-		t_CData &fp_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
-		inline_never t_CData &fp_Insert(t_CData const &_Data);
+		DMibReturnsPart() t_CData &fp_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
+		DMibReturnsPart() inline_never t_CData &fp_Insert(t_CData const &_Data);
 		inline_never t_CData &fp_Insert(t_CData &&_Data);
 
 		template <typename tf_CAllocator, typename tf_CData>

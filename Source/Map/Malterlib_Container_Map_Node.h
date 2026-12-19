@@ -60,10 +60,10 @@ namespace NMib::NContainer
 		template <typename tf_CStream>
 		void f_Consume(tf_CStream &_Stream);
 
-		constexpr inline_small t_CKey const &f_Key() const & noexcept;
-		constexpr inline_small t_CValue &f_Value() & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CKey const &f_Key() const & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CValue &f_Value() & noexcept;
 		constexpr inline_small t_CValue &&f_Value() && noexcept;
-		constexpr inline_small t_CValue const &f_Value() const & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CValue const &f_Value() const & noexcept;
 
 		template <umint tf_iValue>
 		constexpr decltype(auto) get() const & noexcept;
@@ -132,7 +132,7 @@ namespace NMib::NContainer
 		using CBase::f_Feed;
 		using CBase::f_Consume;
 
-		constexpr inline_small t_CKey &f_Key() & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CKey &f_Key() & noexcept;
 		constexpr inline_small t_CKey &&f_Key() && noexcept;
 	};
 
@@ -162,8 +162,8 @@ namespace NMib::NContainer
 		[[nodiscard]] bool f_IsEmpty() const noexcept;
 		[[nodiscard]] explicit operator bool () const noexcept;
 
-		inline_small CKey &f_Key() const noexcept;
-		inline_small CValue &f_Value() const noexcept;
+		DMibReturnsPart() inline_small CKey &f_Key() const noexcept;
+		DMibReturnsPart() inline_small CValue &f_Value() const noexcept;
 		inline_small CValue &operator * () const noexcept;
 		inline_small CValue *operator -> () const noexcept;
 
@@ -180,7 +180,7 @@ namespace NMib::NContainer
 
 		t_CAllocator &fp_Allocator() const;
 
-		t_CNode *mp_pNode = nullptr;
+		DMibOwnedPart t_CNode *mp_pNode = nullptr;
 		DMibNoUniqueAddress mutable CAllocatorStore mp_Allocator;
 	};
 }

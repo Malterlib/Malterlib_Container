@@ -82,7 +82,7 @@ namespace NMib::NContainer
 
 		t_CAllocator &fp_Allocator() const;
 
-		t_CNode *mp_pNode = nullptr;
+		DMibOwnedPart t_CNode *mp_pNode = nullptr;
 		DMibNoUniqueAddress mutable CAllocatorStore mp_Allocator;
 	};
 

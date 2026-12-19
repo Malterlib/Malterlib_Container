@@ -817,7 +817,7 @@ namespace NMib::NContainer
 		DMibNoUniqueAddress CStatsStorage mp_Stats;
 		DMibNoUniqueAddress t_CAllocator mp_Allocator;
 		DMibNoUniqueAddress t_CCompare mp_Compare;
-		CPackedMapData *mp_pData = nullptr;
+		DMibOwnedPart CPackedMapData *mp_pData = nullptr;
 	};
 
 	// Type alias for default options (same as TCPackedMap with default template arguments)
