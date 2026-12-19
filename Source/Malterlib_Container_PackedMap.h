@@ -238,7 +238,7 @@ namespace NMib::NContainer
 		// The caller invokes the functor exactly _Count times with key-value pairs
 		// The map must not be accessed from within the populate functor.
 		template <typename tf_FPopulate>
-		constexpr void f_BulkLoad(umint _Count, tf_FPopulate &&_fPopulate);
+		constexpr void f_BulkLoad(umint _Count, DMibRunsGivenFunctionInPlace tf_FPopulate &&_fPopulate);
 
 		// Bulk insert (expects sorted unique keys, may be non-empty)
 		// Same interface as f_BulkLoad: _fPopulate receives an insert functor

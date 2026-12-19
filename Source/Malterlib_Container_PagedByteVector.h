@@ -57,11 +57,11 @@ namespace NMib::NContainer
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 		template <typename tf_FReader>
-		inline bool f_ReadFront(umint _nBytes, tf_FReader &&_fReader) const;
+		inline bool f_ReadFront(umint _nBytes, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes, umint _nTotalBytes)
 		template <typename tf_FReader>
-		inline bool f_ReadFront(tf_FReader &&_fReader) const;
+		inline bool f_ReadFront(DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 		template <typename tf_FReader>
