@@ -325,13 +325,13 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CInherit>
-	void TCBinaryStreamPagedByteVectorPtr<t_CInherit>::f_OpenRead(CPagedByteVector const &_Buffer)
+	void TCBinaryStreamPagedByteVectorPtr<t_CInherit>::f_OpenRead(DMibKeepsArgument CPagedByteVector const &_Buffer)
 	{
 		f_OpenRead(_Buffer, 0, _Buffer.f_GetLen());
 	}
 
 	template <typename t_CInherit>
-	void TCBinaryStreamPagedByteVectorPtr<t_CInherit>::f_OpenRead(CPagedByteVector const &_Buffer, umint _Offset, umint _Length)
+	void TCBinaryStreamPagedByteVectorPtr<t_CInherit>::f_OpenRead(DMibKeepsArgument CPagedByteVector const &_Buffer, umint _Offset, umint _Length)
 	{
 		if (_Offset > _Buffer.f_GetLen() || _Length > _Buffer.f_GetLen() - _Offset)
 			DMibError("Paged byte vector stream range exceeds buffer length");

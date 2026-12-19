@@ -27,10 +27,10 @@ namespace NMib::NContainer
 		using CMapPointer = TCConditional<t_bConst, t_CMap const *, t_CMap *>;
 
 		constexpr TCPackedMapIterator() noexcept;
-		constexpr TCPackedMapIterator(TCPackedMapIterator const &_iToCopy) noexcept;
-		constexpr TCPackedMapIterator(CMapPointer _Map, umint _nElements) noexcept;
+		constexpr TCPackedMapIterator(DMibKeepsArgument TCPackedMapIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapIterator(DMibKeepsArgument CMapPointer _Map, umint _nElements) noexcept;
 
-		constexpr TCPackedMapIterator &operator = (TCPackedMapIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapIterator &operator = (DMibKeepsArgument TCPackedMapIterator const &_iToCopy) noexcept;
 
 		constexpr inline_small umint f_GetLen() const noexcept;
 		constexpr inline_small TCPackedMapIterator f_GetIterator() const noexcept;
@@ -70,10 +70,10 @@ namespace NMib::NContainer
 		using CMapPointer = TCConditional<t_bConst, t_CMap const *, t_CMap *>;
 
 		constexpr TCPackedMapKeyIterator() noexcept;
-		constexpr TCPackedMapKeyIterator(TCPackedMapKeyIterator const &_iToCopy) noexcept;
-		constexpr TCPackedMapKeyIterator(CMapPointer _Map, umint _nElements) noexcept;
+		constexpr TCPackedMapKeyIterator(DMibKeepsArgument TCPackedMapKeyIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapKeyIterator(DMibKeepsArgument CMapPointer _Map, umint _nElements) noexcept;
 
-		constexpr TCPackedMapKeyIterator &operator = (TCPackedMapKeyIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapKeyIterator &operator = (DMibKeepsArgument TCPackedMapKeyIterator const &_iToCopy) noexcept;
 
 		constexpr inline_small umint f_GetLen() const noexcept;
 		constexpr inline_small TCPackedMapKeyIterator f_GetIterator() const noexcept;
@@ -113,10 +113,10 @@ namespace NMib::NContainer
 		using CMapPointer = TCConditional<t_bConst, t_CMap const *, t_CMap *>;
 
 		constexpr TCPackedMapKeyValueIterator() noexcept;
-		constexpr TCPackedMapKeyValueIterator(TCPackedMapKeyValueIterator const &_iToCopy) noexcept;
-		constexpr TCPackedMapKeyValueIterator(CMapPointer _Map, umint _nElements) noexcept;
+		constexpr TCPackedMapKeyValueIterator(DMibKeepsArgument TCPackedMapKeyValueIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapKeyValueIterator(DMibKeepsArgument CMapPointer _Map, umint _nElements) noexcept;
 
-		constexpr TCPackedMapKeyValueIterator &operator = (TCPackedMapKeyValueIterator const &_iToCopy) noexcept;
+		constexpr TCPackedMapKeyValueIterator &operator = (DMibKeepsArgument TCPackedMapKeyValueIterator const &_iToCopy) noexcept;
 
 		constexpr inline_small umint f_GetLen() const noexcept;
 		constexpr inline_small TCPackedMapKeyValueIterator f_GetIterator() const noexcept;

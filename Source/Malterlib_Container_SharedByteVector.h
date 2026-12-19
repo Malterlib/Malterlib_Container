@@ -29,7 +29,7 @@ namespace NMib::NContainer
 		CSharedByteVector &operator = (CSharedByteVector const &_Other);
 		CSharedByteVector &operator = (CSharedByteVector &&_Other);
 
-		uint8 const *f_GetArray() const;
+		DMibReturnsPart() uint8 const *f_GetArray() const;
 		umint f_GetLen() const;
 		bool f_IsEmpty() const;
 		bool f_HasBuffer() const;

@@ -174,9 +174,9 @@ namespace NMib::NContainer
 		~TCBinaryStreamPagedByteVectorPtr();
 
 		// Open the stream over the entire buffer.
-		void f_OpenRead(CPagedByteVector const &_Buffer);
+		void f_OpenRead(DMibKeepsArgument CPagedByteVector const &_Buffer);
 		// Open the stream over a sub-range [_Offset, _Offset + _Length) of the buffer.
-		void f_OpenRead(CPagedByteVector const &_Buffer, umint _Offset, umint _Length);
+		void f_OpenRead(DMibKeepsArgument CPagedByteVector const &_Buffer, umint _Offset, umint _Length);
 
 		void f_FeedBytes(void const *_pMem, umint _nBytes);
 		void f_ConsumeBytes(void *_pMem, umint _nBytes);

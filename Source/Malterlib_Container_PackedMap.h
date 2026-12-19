@@ -145,7 +145,7 @@ namespace NMib::NContainer
 
 		struct CKeysConst
 		{
-			constexpr CKeysConst(TCPackedMap const &_Map) noexcept;
+			constexpr CKeysConst(DMibKeepsArgument TCPackedMap const &_Map) noexcept;
 
 			constexpr CKeyIteratorConst f_GetIterator() const noexcept;
 			constexpr CKeyIteratorReverseConst f_GetIteratorReverse() const noexcept;
@@ -173,7 +173,7 @@ namespace NMib::NContainer
 
 		struct CEntriesConst
 		{
-			constexpr CEntriesConst(TCPackedMap const &_Map) noexcept;
+			constexpr CEntriesConst(DMibKeepsArgument TCPackedMap const &_Map) noexcept;
 
 			constexpr CKeyValueIteratorConst f_GetIterator() const noexcept;
 			constexpr CKeyValueIteratorReverseConst f_GetIteratorReverse() const noexcept;
@@ -266,14 +266,14 @@ namespace NMib::NContainer
 		template <typename tf_CKey>
 		constexpr t_CValue const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const noexcept;
 
-		constexpr t_CValue *f_FindSmallest() noexcept;
-		constexpr t_CValue const *f_FindSmallest() const noexcept;
+		DMibReturnsPart() constexpr t_CValue *f_FindSmallest() noexcept;
+		DMibReturnsPart() constexpr t_CValue const *f_FindSmallest() const noexcept;
 
-		constexpr t_CValue *f_FindLargest() noexcept;
-		constexpr t_CValue const *f_FindLargest() const noexcept;
+		DMibReturnsPart() constexpr t_CValue *f_FindLargest() noexcept;
+		DMibReturnsPart() constexpr t_CValue const *f_FindLargest() const noexcept;
 
-		constexpr t_CKey const *f_FindSmallestKey() const noexcept;
-		constexpr t_CKey const *f_FindLargestKey() const noexcept;
+		DMibReturnsPart() constexpr t_CKey const *f_FindSmallestKey() const noexcept;
+		DMibReturnsPart() constexpr t_CKey const *f_FindLargestKey() const noexcept;
 
 		// Remove operations
 		// Same exception-safety guarantee as f_Insert().
@@ -511,14 +511,14 @@ namespace NMib::NContainer
 			constexpr inline_small void f_ClearIndexEntry(umint _iEntry) noexcept;
 
 			// Cached pointers (set on allocation)
-			t_CKey *m_pKeys = nullptr;
-			t_CValue *m_pValues = nullptr;
+			DMibOwnedPart t_CKey *m_pKeys = nullptr;
+			DMibOwnedPart t_CValue *m_pValues = nullptr;
 			CIndexEntry *m_pIndex = nullptr;                              // All index entries (all levels packed)
 			umint *m_pLevelOffsets = nullptr;                             // Offset into m_pIndex for each level
 			DMibNoUniqueAddress CIndexValidStorage m_IndexValidStorage{}; // Validity bitmask for key-stored entries (1 bit per entry)
 			CCalibratorCount *m_pCalibratorCounts = nullptr;              // Calibrator tree counts (all levels packed)
 			umint *m_pCalibratorOffsets = nullptr;                        // Offset into m_pCalibratorCounts for each level
-			CSegmentMeta *m_pSegmentMeta = nullptr;
+			DMibOwnedPart CSegmentMeta *m_pSegmentMeta = nullptr;
 
 			umint m_nElements = 0;                                      // Total element count
 			umint m_nSegments = 0;                                      // Number of segments

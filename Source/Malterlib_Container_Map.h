@@ -109,7 +109,7 @@ namespace NMib::NContainer
 
 		struct CKeysConst
 		{
-			CKeysConst(TCMap const &_Map);
+			CKeysConst(DMibKeepsArgument TCMap const &_Map);
 
 			CKeyIteratorConst f_GetIterator() const;
 			CKeyIteratorReverseConst f_GetIteratorReverse() const;
@@ -163,7 +163,7 @@ namespace NMib::NContainer
 
 		struct CEntriesConst
 		{
-			CEntriesConst(TCMap const &_Map);
+			CEntriesConst(DMibKeepsArgument TCMap const &_Map);
 
 			CKeyValueIteratorConst f_GetIterator() const;
 			CKeyValueIteratorReverseConst f_GetIteratorReverse() const;
@@ -278,10 +278,18 @@ namespace NMib::NContainer
 
 		void f_Clear();
 
-		static t_CKey const &fs_GetKey(CUserData const *_pData)
+		// The node that holds a value: the value is a member of its node, found by the member's offset
+		DMibUnverified static CNodeDestructive *fs_NodeFromData(DMibReturnsPart() DMibCastsAwayConst CUserData *_pData)
+			requires (!NTraits::cIsReference<t_CValue>)
+		;
+		DMibUnverified static CNode const *fs_NodeFromDataConst(DMibReturnsPart() CUserData const *_pData)
+			requires (!NTraits::cIsReference<t_CValue>)
+		;
+
+		static t_CKey const &fs_GetKey(DMibReturnsPart() CUserData const *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
-		static t_CKey const &fs_GetKey(CUserData const &_Data)
+		static t_CKey const &fs_GetKey(DMibReturnsPart() CUserData const &_Data)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
@@ -302,9 +310,9 @@ namespace NMib::NContainer
 		CUserData &f_InsertOrAssign(CNodeHandle &_Node) = delete;
 
 		template <typename tf_FDoInsert>
-		void f_BatchMap(tf_FDoInsert &&_fDoInsert);
+		void f_BatchMap(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
 		template <typename tf_FDoInsert>
-		void f_BatchMapIfNotMapped(tf_FDoInsert &&_fDoInsert);
+		void f_BatchMapIfNotMapped(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
 
 		template <typename tf_CKey>
 		CUserData const &operator [] (tf_CKey &&_Key) const;
@@ -327,20 +335,20 @@ namespace NMib::NContainer
 		template <typename tf_CKey>
 		CUserData const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const;
 
-		CUserData *f_FindSmallest();
-		CUserData const *f_FindSmallest() const;
+		DMibReturnsPart() CUserData *f_FindSmallest();
+		DMibReturnsPart() CUserData const *f_FindSmallest() const;
 
-		CUserData *f_FindLargest();
-		CUserData const *f_FindLargest() const;
+		DMibReturnsPart() CUserData *f_FindLargest();
+		DMibReturnsPart() CUserData const *f_FindLargest() const;
 
-		CUserData *f_FindAny();
-		CUserData const *f_FindAny() const;
+		DMibReturnsPart() CUserData *f_FindAny();
+		DMibReturnsPart() CUserData const *f_FindAny() const;
 
-		t_CKey *f_FindSmallestKey();
-		t_CKey const *f_FindSmallestKey() const;
-		t_CKey *f_FindLargestKey();
-		t_CKey *f_FindAnyKey();
-		t_CKey const *f_FindLargestKey() const;
+		DMibReturnsPart() t_CKey *f_FindSmallestKey();
+		DMibReturnsPart() t_CKey const *f_FindSmallestKey() const;
+		DMibReturnsPart() t_CKey *f_FindLargestKey();
+		DMibReturnsPart() t_CKey *f_FindAnyKey();
+		DMibReturnsPart() t_CKey const *f_FindLargestKey() const;
 
 		TCMap &operator += (TCMap const &_Other);
 		TCMap &operator += (TCMap &&_Other);
@@ -370,12 +378,12 @@ namespace NMib::NContainer
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
 		TCMap f_And(this tf_CThis &&_This, TCMap &&_Right);
 
-		void f_Remove(CUserData *_pData)
+		void f_Remove(DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
 		// This only makes sense when the actual pointer of the node is used for comparion
-		bool f_TryRemovePointerBasedComparison(CUserData *_pData)
+		bool f_TryRemovePointerBasedComparison(DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
@@ -384,12 +392,12 @@ namespace NMib::NContainer
 
 		template <typename tf_CKey>
 		CNodeHandle f_Extract(tf_CKey &&_Key);
-		CNodeHandle f_Extract(CUserData *_pData);
+		CNodeHandle f_Extract(DMibCastsAwayConst CUserData *_pData);
 
 		template <typename tf_FOnNode>
 		void f_ExtractAll(tf_FOnNode &&_fOnNode);
 
-		void f_ExtractAndInsert(TCMap &_Map, CUserData *_pData)
+		void f_ExtractAndInsert(TCMap &_Map, DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 

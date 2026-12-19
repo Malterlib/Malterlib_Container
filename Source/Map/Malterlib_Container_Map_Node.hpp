@@ -191,7 +191,7 @@ namespace NMib::NContainer
 		if constexpr (NTraits::cIsPointer<CAllocatorStore>)
 			return *mp_Allocator;
 		else
-			return (t_CAllocator &)mp_Allocator;
+			return mp_Allocator;
 	}
 
 	template <typename t_CNode, typename t_CAllocator>

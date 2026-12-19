@@ -28,7 +28,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	t_CData const &TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_GetValue(t_CStr const &_Str, t_CData const &_Default) const
+	t_CData const &TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_GetValue(t_CStr const &_Str, DMibReturnsPart() t_CData const &_Default) const
 	{
 		// Parsing consumes the path.
 		t_CStr Path = _Str;
@@ -87,7 +87,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	t_CData const &TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_GetValueNoPath(t_CKey const &_Name, t_CData const &_Default) const
+	t_CData const &TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_GetValueNoPath(t_CKey const &_Name, DMibReturnsPart() t_CData const &_Default) const
 	{
 		TCRegistry const *pRegistry = CRegistryKey::fs_FindEqual(*this, _Name);
 		if (pRegistry)

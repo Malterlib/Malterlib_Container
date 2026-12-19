@@ -12,7 +12,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
-	TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::CKeysConst::CKeysConst(TCMap const &_Map)
+	TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::CKeysConst::CKeysConst(DMibKeepsArgument TCMap const &_Map)
 		: mp_Map(_Map)
 	{
 	}
@@ -24,7 +24,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
-	TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::CEntriesConst::CEntriesConst(TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator> const &_Map)
+	TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::CEntriesConst::CEntriesConst(DMibKeepsArgument TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator> const &_Map)
 		: mp_Map(_Map)
 	{
 	}

@@ -56,7 +56,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_AddLine(ch8 const *_pParse)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_AddLine(DMibKeepsArgument ch8 const *_pParse)
 	{
 		auto *pParse = m_pLastStartLine;
 		while (*pParse && pParse < _pParse)
@@ -73,7 +73,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_SetStartWhiteSpace(ch8 const *_pParse)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_SetStartWhiteSpace(DMibKeepsArgument ch8 const *_pParse)
 	{
 		m_pLastStartWhitespace = _pParse;
 	}
@@ -124,7 +124,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_SetStartParse(CChar const *_pStartParse)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CPreserveParseContext::f_SetStartParse(DMibKeepsArgument CChar const *_pStartParse)
 	{
 		m_pStartParse = _pStartParse;
 		m_pLastStartLine = _pStartParse;

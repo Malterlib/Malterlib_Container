@@ -26,40 +26,7 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_Remove(t_CValue *_pValue)
 	{
-		if (!_pValue || !mp_pData)
-			return;
-
-		auto *pData = mp_pData;
-		auto *pMeta = pData->m_pSegmentMeta;
-		auto *pValues = pData->m_pValues;
-
-		// Find which segment and position this value belongs to
-#ifdef DMibContractConfigure_RequireEnabled
-		umint ValuesAddress = (umint)pValues;
-		umint ValueAddress = (umint)_pValue;
-		umint iByteOffset = ValueAddress - ValuesAddress;
-		umint ValuesByteSize = umint(pData->m_Capacity) * sizeof(t_CValue);
-		bool bAddressInRange = ValueAddress >= ValuesAddress && iByteOffset < ValuesByteSize;
-		bool bOnValueBoundary = bAddressInRange && iByteOffset % sizeof(t_CValue) == 0;
-
-		DMibRequire(bAddressInRange && bOnValueBoundary);
-#endif
-		umint iSlot = _pValue - pValues;
-
-		umint iSegment = iSlot / mcp_SegmentSize;
-		umint Count = pMeta[iSegment].m_Count;
-
-		DMibRequire(Count > 0);
-
-		umint iFirst = fsp_GetSegmentFirstSlot(iSegment, Count);
-
-		DMibRequire(iSlot >= iFirst);
-
-		umint iLocalPos = iSlot - iFirst;
-
-		DMibRequire(iLocalPos < Count);
-
-		fp_RemoveAtPosition(pData, iSegment, iLocalPos);
+		f_Remove(static_cast<t_CValue const *>(_pValue));
 	}
 
 	// Shared remove implementation
@@ -147,6 +114,39 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_Remove(t_CValue const *_pValue)
 	{
-		f_Remove(const_cast<t_CValue *>(_pValue));
+		if (!_pValue || !mp_pData)
+			return;
+
+		auto *pData = mp_pData;
+		auto *pMeta = pData->m_pSegmentMeta;
+		auto *pValues = pData->m_pValues;
+
+		// Find which segment and position this value belongs to
+#ifdef DMibContractConfigure_RequireEnabled
+		umint ValuesAddress = (umint)pValues;
+		umint ValueAddress = (umint)_pValue;
+		umint iByteOffset = ValueAddress - ValuesAddress;
+		umint ValuesByteSize = umint(pData->m_Capacity) * sizeof(t_CValue);
+		bool bAddressInRange = ValueAddress >= ValuesAddress && iByteOffset < ValuesByteSize;
+		bool bOnValueBoundary = bAddressInRange && iByteOffset % sizeof(t_CValue) == 0;
+
+		DMibRequire(bAddressInRange && bOnValueBoundary);
+#endif
+		umint iSlot = _pValue - pValues;
+
+		umint iSegment = iSlot / mcp_SegmentSize;
+		umint Count = pMeta[iSegment].m_Count;
+
+		DMibRequire(Count > 0);
+
+		umint iFirst = fsp_GetSegmentFirstSlot(iSegment, Count);
+
+		DMibRequire(iSlot >= iFirst);
+
+		umint iLocalPos = iSlot - iFirst;
+
+		DMibRequire(iLocalPos < Count);
+
+		fp_RemoveAtPosition(pData, iSegment, iLocalPos);
 	}
 }

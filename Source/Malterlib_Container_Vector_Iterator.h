@@ -9,10 +9,10 @@ namespace NMib::NContainer
 	struct TCVectorIterator
 	{
 		TCVectorIterator();
-		TCVectorIterator(t_CIteratorData *_pBegin, t_CIteratorData *_pEnd);
-		TCVectorIterator(TCVectorIterator const &_iToCopy);
+		TCVectorIterator(DMibKeepsArgument t_CIteratorData *_pBegin, DMibKeepsArgument t_CIteratorData *_pEnd);
+		TCVectorIterator(DMibKeepsArgument TCVectorIterator const &_iToCopy);
 
-		inline_small TCVectorIterator &operator = (TCVectorIterator const &_iToCopy);
+		inline_small TCVectorIterator &operator = (DMibKeepsArgument TCVectorIterator const &_iToCopy);
 		inline_small bool operator == (TCVectorIterator const &_iOther) const noexcept;
 		inline_small operator t_CIteratorData * () const;
 		inline_small t_CIteratorData *operator -> () const;

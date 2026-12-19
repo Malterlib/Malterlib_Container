@@ -32,14 +32,14 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CIteratorData>
-	TCVectorIterator<t_CIteratorData>::TCVectorIterator(t_CIteratorData *_pBegin, t_CIteratorData *_pEnd)
+	TCVectorIterator<t_CIteratorData>::TCVectorIterator(DMibKeepsArgument t_CIteratorData *_pBegin, DMibKeepsArgument t_CIteratorData *_pEnd)
 		: mp_pBegin(_pBegin)
 		, mp_pEnd(_pEnd)
 	{
 	}
 
 	template <typename t_CIteratorData>
-	TCVectorIterator<t_CIteratorData>::TCVectorIterator(TCVectorIterator const &_iToCopy)
+	TCVectorIterator<t_CIteratorData>::TCVectorIterator(DMibKeepsArgument TCVectorIterator const &_iToCopy)
 		: mp_pBegin(_iToCopy.mp_pBegin)
 		, mp_pEnd(_iToCopy.mp_pEnd)
 	{
@@ -52,7 +52,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CIteratorData>
-	inline_small auto TCVectorIterator<t_CIteratorData>::operator = (TCVectorIterator const &_iToCopy) -> TCVectorIterator &
+	inline_small auto TCVectorIterator<t_CIteratorData>::operator = (DMibKeepsArgument TCVectorIterator const &_iToCopy) -> TCVectorIterator &
 	{
 		mp_pBegin = _iToCopy.mp_pBegin;
 		mp_pEnd = _iToCopy.mp_pEnd;

@@ -48,7 +48,7 @@ namespace NMib::NContainer
 	//
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
-	constexpr TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::CKeysConst::CKeysConst(TCPackedMap const &_Map) noexcept
+	constexpr TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::CKeysConst::CKeysConst(DMibKeepsArgument TCPackedMap const &_Map) noexcept
 		: mp_Map(_Map)
 	{
 	}
@@ -124,7 +124,7 @@ namespace NMib::NContainer
 	//
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
-	constexpr TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::CEntriesConst::CEntriesConst(TCPackedMap const &_Map) noexcept
+	constexpr TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::CEntriesConst::CEntriesConst(DMibKeepsArgument TCPackedMap const &_Map) noexcept
 		: mp_Map(_Map)
 	{
 	}

@@ -6,7 +6,7 @@
 namespace NMib::NContainer
 {
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
-	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_ExtractAndInsert(TCMap &_Map, CUserData *_pData)
+	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_ExtractAndInsert(TCMap &_Map, DMibCastsAwayConst CUserData *_pData)
 		requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 	{
 		f_Insert(_Map.f_Extract(_pData));
@@ -21,10 +21,9 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
-	auto TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_Extract(CUserData *_pData) -> CNodeHandle
+	auto TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_Extract(DMibCastsAwayConst CUserData *_pData) -> CNodeHandle
 	{
-		umint Offset = CNode::fs_GetOffset();
-		CNodeDestructive *pNode = (CNodeDestructive *)(((uint8 *)_pData) - Offset);
+		CNodeDestructive *pNode = fs_NodeFromData(_pData);
 		mp_Tree.f_Remove(pNode, mp_Compare);
 		return CNodeHandle(pNode, mp_Allocator);
 	}

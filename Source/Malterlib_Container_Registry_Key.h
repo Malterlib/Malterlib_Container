@@ -16,7 +16,7 @@ namespace NMib::NContainer
 		COrdering_Partial operator <=> (TCRegistryKeyStr const &_Right) const noexcept;
 		void f_Copy(TCRegistryKeyStr const &_Src);
 		void f_Set(t_CKey const &_Str);
-		t_CKey const &f_GetName() const;
+		DMibReturnsPart() t_CKey const &f_GetName() const;
 
 		template <typename tf_CKey>
 		COrdering_Partial operator <=> (tf_CKey const &_Right) const noexcept;
@@ -69,7 +69,7 @@ namespace NMib::NContainer
 		COrdering_Partial operator <=> (TCRegistryKeyStrMulti const &_Right) const noexcept;
 		void f_Copy(TCRegistryKeyStrMulti const &_Src);
 		void f_Set(t_CStr const &_Str);
-		t_CKey const &f_GetName() const;
+		DMibReturnsPart() t_CKey const &f_GetName() const;
 
 		template <typename tf_CKey, typename tf_CData, ERegistryFlag tf_Flags, typename tf_CStr>
 		void f_NewSequence(TCRegistry<tf_CKey, tf_CData, tf_Flags, tf_CStr> *_pParent);
@@ -129,10 +129,10 @@ namespace NMib::NContainer
 		COrdering_Partial operator <=> (TCRegistryKeyStrPreserve const &_Right) const noexcept;
 		void f_Copy(TCRegistryKeyStrPreserve const &_Src);
 		void f_Set(t_CKey const &_Str);
-		t_CKey const &f_GetName() const;
-		CLocation const &f_GetLocation() const;
+		DMibReturnsPart() t_CKey const &f_GetName() const;
+		DMibReturnsPart() CLocation const &f_GetLocation() const;
 		void f_SetLocation(CLocation const &_Location);
-		CValueLocation const &f_GetValueLocation() const;
+		DMibReturnsPart() CValueLocation const &f_GetValueLocation() const;
 		void f_SetValueLocation(CValueLocation const &_Location);
 		bool f_GetParsed(ERegistryWhiteSpaceLocation _Location) const;
 		void f_SetParsed(ERegistryWhiteSpaceLocation _Location, bool _bParsed);
@@ -141,7 +141,7 @@ namespace NMib::NContainer
 		void f_SetForceEscapedKey(bool _bForced);
 		void f_SetForceEscapedValue(bool _bForced);
 		void f_SetWhiteSpace(ERegistryWhiteSpaceLocation _Location, t_CStr const &_Str);
-		t_CStr const &f_GetWhiteSpace(ERegistryWhiteSpaceLocation _Location) const;
+		DMibReturnsPart() t_CStr const &f_GetWhiteSpace(ERegistryWhiteSpaceLocation _Location) const;
 
 		template <typename tf_CKey, typename tf_CData, ERegistryFlag tf_Flags, typename tf_CStr>
 		void f_NewSequence(TCRegistry<tf_CKey, tf_CData, tf_Flags, tf_CStr> *_pParent);

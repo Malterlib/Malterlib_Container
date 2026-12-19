@@ -67,7 +67,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
 	template <typename tf_FDoInsert>
-	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_BatchMap(tf_FDoInsert &&_fDoInsert)
+	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_BatchMap(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert)
 	{
 		mp_Allocator.f_AllocBatch
 			(
@@ -89,7 +89,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
 	template <typename tf_FDoInsert>
-	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_BatchMapIfNotMapped(tf_FDoInsert &&_fDoInsert)
+	void TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::f_BatchMapIfNotMapped(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert)
 	{
 		mp_Allocator.f_AllocBatch
 			(

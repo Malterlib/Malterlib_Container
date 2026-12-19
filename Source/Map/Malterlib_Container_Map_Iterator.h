@@ -38,7 +38,7 @@ namespace NMib::NContainer::NPrivate
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
-		TCMapIterator(CMapQualified &_Map)
+		TCMapIterator(DMibKeepsArgument CMapQualified &_Map)
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
@@ -47,7 +47,7 @@ namespace NMib::NContainer::NPrivate
 		;
 
 		template <typename tf_CKey>
-		TCMapIterator(CMapQualified &_Map, tf_CKey const &_Key)
+		TCMapIterator(DMibKeepsArgument CMapQualified &_Map, tf_CKey const &_Key)
 			requires (!(t_Flags & EMapIteratorFlags_Reverse) && !(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
@@ -80,7 +80,7 @@ namespace NMib::NContainer::NPrivate
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
-		TCMapIterator &operator = (CMapQualified &_Map)
+		TCMapIterator &operator = (DMibKeepsArgument CMapQualified &_Map)
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 

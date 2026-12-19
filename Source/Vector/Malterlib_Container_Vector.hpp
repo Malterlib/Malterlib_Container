@@ -70,7 +70,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
-	t_CData const *TCVector<t_CData, t_CAllocator, t_COptions>::f_GetArray() const
+	DMibReturnsPart() t_CData const *TCVector<t_CData, t_CAllocator, t_COptions>::f_GetArray() const
 	{
 		if (mp_StaticData.m_pData)
 			return mp_StaticData.m_pData->f_GetData();

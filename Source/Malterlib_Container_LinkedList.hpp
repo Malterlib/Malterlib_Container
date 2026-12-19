@@ -137,7 +137,7 @@ namespace NMib::NContainer
 		if constexpr (NTraits::cIsPointer<CAllocatorStore>)
 			return *mp_Allocator;
 		else
-			return (t_CAllocator &)mp_Allocator;
+			return mp_Allocator;
 	}
 
 	template <typename t_CNode, typename t_CAllocator>
@@ -237,7 +237,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	inline_always auto TCLinkedList<t_CData, t_CAllocator>::fsp_MemberFromData(t_CData const &_Data) -> CMember *
+	inline_always auto TCLinkedList<t_CData, t_CAllocator>::fsp_MemberFromData(DMibCastsAwayConst t_CData const &_Data) -> CMember *
 	{
 		umint Offset = CMember::fsp_GetOffset();
 		CMember *pMember = (CMember *)(((uint8 *)&_Data) - Offset);

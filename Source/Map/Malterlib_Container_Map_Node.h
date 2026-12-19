@@ -181,7 +181,7 @@ namespace NMib::NContainer
 		t_CAllocator &fp_Allocator() const;
 
 		t_CNode *mp_pNode = nullptr;
-		DMibNoUniqueAddress CAllocatorStore mp_Allocator;
+		DMibNoUniqueAddress mutable CAllocatorStore mp_Allocator;
 	};
 }
 

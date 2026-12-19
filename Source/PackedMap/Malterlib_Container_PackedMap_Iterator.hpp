@@ -21,7 +21,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapIterator(TCPackedMapIterator const &_iToCopy) noexcept
+	constexpr TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapIterator(DMibKeepsArgument TCPackedMapIterator const &_iToCopy) noexcept
 		: mp_pMap(_iToCopy.mp_pMap)
 		, mp_iSegment(_iToCopy.mp_iSegment)
 		, mp_iLocalPos(_iToCopy.mp_iLocalPos)
@@ -32,7 +32,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapIterator(CMapPointer _pMap, umint _nElements) noexcept
+	constexpr TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapIterator(DMibKeepsArgument CMapPointer _pMap, umint _nElements) noexcept
 		: mp_pMap(_pMap)
 		, mp_iSegment(0)
 		, mp_iLocalPos(0)
@@ -106,7 +106,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr auto TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::operator = (TCPackedMapIterator const &_iToCopy) noexcept -> TCPackedMapIterator &
+	constexpr auto TCPackedMapIterator<t_CMap, t_bConst, t_bReverse>::operator = (DMibKeepsArgument TCPackedMapIterator const &_iToCopy) noexcept -> TCPackedMapIterator &
 	{
 		mp_pMap = _iToCopy.mp_pMap;
 		mp_iSegment = _iToCopy.mp_iSegment;
@@ -318,7 +318,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyIterator(TCPackedMapKeyIterator const &_iToCopy) noexcept
+	constexpr TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyIterator(DMibKeepsArgument TCPackedMapKeyIterator const &_iToCopy) noexcept
 		: mp_pMap(_iToCopy.mp_pMap)
 		, mp_iSegment(_iToCopy.mp_iSegment)
 		, mp_iLocalPos(_iToCopy.mp_iLocalPos)
@@ -329,7 +329,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyIterator(CMapPointer _pMap, umint _nElements) noexcept
+	constexpr TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyIterator(DMibKeepsArgument CMapPointer _pMap, umint _nElements) noexcept
 		: mp_pMap(_pMap)
 		, mp_iSegment(0)
 		, mp_iLocalPos(0)
@@ -400,7 +400,8 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse> &TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::operator = (TCPackedMapKeyIterator const &_iToCopy) noexcept
+	constexpr auto TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse>::operator = (DMibKeepsArgument TCPackedMapKeyIterator const &_iToCopy) noexcept
+		-> TCPackedMapKeyIterator<t_CMap, t_bConst, t_bReverse> &
 	{
 		mp_pMap = _iToCopy.mp_pMap;
 		mp_iSegment = _iToCopy.mp_iSegment;
@@ -611,7 +612,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyValueIterator(TCPackedMapKeyValueIterator const &_iToCopy) noexcept
+	constexpr TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyValueIterator(DMibKeepsArgument TCPackedMapKeyValueIterator const &_iToCopy) noexcept
 		: mp_pMap(_iToCopy.mp_pMap)
 		, mp_iSegment(_iToCopy.mp_iSegment)
 		, mp_iLocalPos(_iToCopy.mp_iLocalPos)
@@ -622,7 +623,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyValueIterator(CMapPointer _pMap, umint _nElements) noexcept
+	constexpr TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::TCPackedMapKeyValueIterator(DMibKeepsArgument CMapPointer _pMap, umint _nElements) noexcept
 		: mp_pMap(_pMap)
 		, mp_iSegment(0)
 		, mp_iLocalPos(0)
@@ -693,7 +694,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CMap, bool t_bConst, bool t_bReverse>
-	constexpr auto TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::operator = (TCPackedMapKeyValueIterator const &_iToCopy) noexcept
+	constexpr auto TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse>::operator = (DMibKeepsArgument TCPackedMapKeyValueIterator const &_iToCopy) noexcept
 		-> TCPackedMapKeyValueIterator<t_CMap, t_bConst, t_bReverse> &
 	{
 		mp_pMap = _iToCopy.mp_pMap;

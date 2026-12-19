@@ -183,15 +183,15 @@ namespace NMib::NContainer
 			CPreserveParseContext();
 			void f_SetFile(t_CStr const &_File);
 			CLocation f_GetLocation(ch8 const *_pParse) const;
-			void f_AddLine(ch8 const *_pParse);
-			void f_SetStartWhiteSpace(ch8 const *_pParse);
+			void f_AddLine(DMibKeepsArgument ch8 const *_pParse);
+			void f_SetStartWhiteSpace(DMibKeepsArgument ch8 const *_pParse);
 			ch8 const *f_GetStartWhiteSpace() const;
 			t_CStr f_GetNextWhiteSpace(ch8 const *_pParse);
 			void f_SetWhiteSpace(ERegistryWhiteSpaceLocation _Location, t_CStr const &_Str);
-			t_CStr const &f_GetWhiteSpace(ERegistryWhiteSpaceLocation _Location) const;
+			DMibReturnsPart() t_CStr const &f_GetWhiteSpace(ERegistryWhiteSpaceLocation _Location) const;
 			void f_SetLastAdded(TCRegistry *_pReg, bool _bHadChildren);
 			TCRegistry *f_GetLastAdded(bool &_bLastHadChildren) const;
-			void f_SetStartParse(CChar const *_pStartParse);
+			void f_SetStartParse(DMibKeepsArgument CChar const *_pStartParse);
 			CChar const *f_GetStartParse() const;
 			t_CStr f_FormatLocation(CLocation const &_Location) const;
 			t_CStr f_FormatLocation(ch8 const *_pParse) const;
@@ -241,28 +241,28 @@ namespace NMib::NContainer
 
 		void f_Clear();
 
-		t_CKey const &f_GetName() const;
+		DMibReturnsPart() t_CKey const &f_GetName() const;
 		void f_SetName(t_CKey const &_Name);
 
-		TCRegistry *f_InsertChild(t_CKey _Name, NMib::NStorage::TCUniquePointer<TCRegistry> &&_pChild);
+		DMibReturnsPart() TCRegistry *f_InsertChild(t_CKey _Name, NMib::NStorage::TCUniquePointer<TCRegistry> &&_pChild);
 		TCRegistry *f_CreateChild(t_CStr const &_Name, bool _bForceCreate = false);
 		TCRegistry *f_CreateChildNoPath(t_CKey const &_Name, bool _bForceCreate = false);
 		bool f_HasChildren() const;
-		TCRegistry const *f_GetChild(t_CStr const &_Str) const;
-		TCRegistry *f_GetChild(t_CStr const &_Str);
-		TCRegistry const *f_GetChildNoPath(t_CKey const &_Str) const;
-		TCRegistry *f_GetChildNoPath(t_CKey const &_Str);
+		DMibReturnsPart() TCRegistry const *f_GetChild(t_CStr const &_Str) const;
+		DMibReturnsPart() TCRegistry *f_GetChild(t_CStr const &_Str);
+		DMibReturnsPart() TCRegistry const *f_GetChildNoPath(t_CKey const &_Str) const;
+		DMibReturnsPart() TCRegistry *f_GetChildNoPath(t_CKey const &_Str);
 		void f_DeleteChild(TCRegistry *_pChild);
 		bool f_DeleteChild(t_CStr _Name, bool _bDeleteEmptyParentDirs = false);
 		bool f_DeleteChildNoPath(t_CKey const &_Name, bool _bDeleteEmptyParentDirs = false);
 		void f_DeleteAllChildren();
 		void f_MoveChild(TCRegistry *_pChild, TCRegistry *_pAfter);
 		CTree const &f_GetChildren() const; // Only to be used for deleting iterators
-		CTree &f_GetChildren();
+		DMibReturnsPart() CTree &f_GetChildren();
 		template <typename tf_CData, typename tf_CStr>
-		TCRegistry const *f_GetChild(tf_CStr const &_Str, tf_CData const &_Data) const;
+		DMibReturnsPart() TCRegistry const *f_GetChild(tf_CStr const &_Str, tf_CData const &_Data) const;
 		template <typename tf_CData, typename tf_CStr>
-		TCRegistry *f_GetChild(tf_CStr const &_Str, tf_CData const &_Data);
+		DMibReturnsPart() TCRegistry *f_GetChild(tf_CStr const &_Str, tf_CData const &_Data);
 
 		TCRegistry &f_SetContents(TCRegistry const &_Source);
 
@@ -292,9 +292,9 @@ namespace NMib::NContainer
 		template <typename tf_FTransform>
 		void f_Transform(tf_FTransform const &_fTransformer);
 		template <typename tf_FFunctor>
-		void f_TransformFunc(tf_FFunctor const &_fTransformer);
+		void f_TransformFunc(DMibRunsGivenFunctionInPlace tf_FFunctor const &_fTransformer);
 		template <typename tf_FFunctor>
-		void f_ForEachInTree(tf_FFunctor const &_fFunctor) const;
+		void f_ForEachInTree(DMibRunsGivenFunctionInPlace tf_FFunctor const &_fFunctor) const;
 		CIterator f_GetChildIterator() const;
 		template <typename tf_CStr>
 		typename CTree::CIterator f_GetChildIterator(tf_CStr const &_Str) const;
@@ -361,14 +361,14 @@ namespace NMib::NContainer
 		template <typename tf_CStream>
 		void f_FeedWithStringTable(tf_CStream &_Stream);
 
-		t_CData const &f_GetThisValue() const;
-		t_CData &f_GetThisValue();
-		t_CData const &f_GetValue(t_CStr const &_Str, t_CData const &_Default) const;
-		t_CData const &f_GetValue(t_CStr const &_Str) const;
+		DMibReturnsPart() t_CData const &f_GetThisValue() const;
+		DMibReturnsPart() t_CData &f_GetThisValue();
+		DMibReturnsPart() t_CData const &f_GetValue(t_CStr const &_Str, DMibReturnsPart() t_CData const &_Default) const;
+		DMibReturnsPart() t_CData const &f_GetValue(t_CStr const &_Str) const;
 		t_CData f_GetValueMove(t_CStr const &_Str);
-		t_CData const &f_GetValueNoPath(t_CKey const &_Name) const;
+		DMibReturnsPart() t_CData const &f_GetValueNoPath(t_CKey const &_Name) const;
 		t_CData f_GetValueNoPathMove(t_CKey const &_Name);
-		t_CData const &f_GetValueNoPath(t_CKey const &_Name, t_CData const &_Default) const;
+		DMibReturnsPart() t_CData const &f_GetValueNoPath(t_CKey const &_Name, DMibReturnsPart() t_CData const &_Default) const;
 		bool f_GetValueIfExists(t_CStr const &_Str, t_CData &o_OutValue) const;
 		void f_SetThisValue(t_CData const &_Data);
 		TCRegistry *f_SetValue(t_CStr const &_Name, t_CData const &_Data);

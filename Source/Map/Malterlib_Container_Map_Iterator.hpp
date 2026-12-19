@@ -180,7 +180,7 @@ namespace NMib::NContainer::NPrivate
 	}
 
 	template <typename t_CMap, EMapIteratorAccess t_Access, EMapIteratorFlags t_Flags>
-	TCMapIterator<t_CMap, t_Access, t_Flags>::TCMapIterator(CMapQualified &_Map)
+	TCMapIterator<t_CMap, t_Access, t_Flags>::TCMapIterator(DMibKeepsArgument CMapQualified &_Map)
 		requires (!(t_Flags & EMapIteratorFlags_Destructive))
 	{
 		mp_pMap = &_Map;
@@ -203,7 +203,7 @@ namespace NMib::NContainer::NPrivate
 
 	template <typename t_CMap, EMapIteratorAccess t_Access, EMapIteratorFlags t_Flags>
 	template <typename tf_CKey>
-	TCMapIterator<t_CMap, t_Access, t_Flags>::TCMapIterator(CMapQualified &_Map, tf_CKey const &_Key)
+	TCMapIterator<t_CMap, t_Access, t_Flags>::TCMapIterator(DMibKeepsArgument CMapQualified &_Map, tf_CKey const &_Key)
 		requires (!(t_Flags & EMapIteratorFlags_Reverse) && !(t_Flags & EMapIteratorFlags_Destructive)) // Not supported for reverse or destructive iterators
 	{
 		mp_pMap = &_Map;
@@ -251,7 +251,7 @@ namespace NMib::NContainer::NPrivate
 	}
 
 	template <typename t_CMap, EMapIteratorAccess t_Access, EMapIteratorFlags t_Flags>
-	auto TCMapIterator<t_CMap, t_Access, t_Flags>::operator = (CMapQualified &_Map) -> TCMapIterator &
+	auto TCMapIterator<t_CMap, t_Access, t_Flags>::operator = (DMibKeepsArgument CMapQualified &_Map) -> TCMapIterator &
 		requires (!(t_Flags & EMapIteratorFlags_Destructive))
 	{
 		mp_pMap = &_Map;
