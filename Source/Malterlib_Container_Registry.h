@@ -407,8 +407,8 @@ namespace NMib::NContainer
 		template <typename tf_FPredicate>
 		void fp_MergeIncludingValue(TCRegistry const *_pMergeWith, tf_FPredicate const &_fPredicate);
 		void fp_Add(TCRegistry const *_pAdd);
-		TCRegistry const *fp_GetChildParse(t_CStr &_Str, t_CStr *_pNotFound, TCRegistry const **_pPrev = nullptr) const;
-		TCRegistry *fp_GetChildParse(t_CStr &_Str, t_CStr *_pNotFound, TCRegistry **_pPrev = nullptr);
+		DMibReturnsPart() TCRegistry const *fp_GetChildParse(t_CStr &_Str, t_CStr *_pNotFound, TCRegistry const **_pPrev = nullptr) const;
+		DMibReturnsPart() TCRegistry *fp_GetChildParse(t_CStr &_Str, t_CStr *_pNotFound, TCRegistry **_pPrev = nullptr);
 
 		template <typename tf_CParseContext>
 		static bool fsp_ParseToEndOfLine(ch8 const * &o_pParse, tf_CParseContext &_ParseContext);

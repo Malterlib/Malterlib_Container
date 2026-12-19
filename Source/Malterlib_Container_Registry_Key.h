@@ -34,7 +34,7 @@ namespace NMib::NContainer
 		void f_Consume(tf_CStream &_Stream, TCRegistryStringTable<t_CStr, tf_CIndex> const &_StringTable);
 
 		template <typename tf_CRegistry, typename tf_CStr>
-		static tf_CRegistry *fs_FindEqual(tf_CRegistry const &_This, tf_CStr const &_ToFind);
+		static tf_CRegistry *fs_FindEqual(DMibReturnsPart() tf_CRegistry const &_This, tf_CStr const &_ToFind);
 
 		template <typename tf_CIterator, typename tf_CStr>
 		static void fs_FindIterator(tf_CIterator &_Iterator, tf_CStr const &_ToFind);
@@ -90,7 +90,7 @@ namespace NMib::NContainer
 		void f_Consume(tf_CStream &_Stream, TCRegistryStringTable<t_CStr, tf_CIndex> const &_StringTable);
 
 		template <typename tf_CRegistry, typename tf_CKey>
-		static tf_CRegistry *fs_FindEqual(tf_CRegistry const &_This, tf_CKey const &_ToFind);
+		static tf_CRegistry *fs_FindEqual(DMibReturnsPart() tf_CRegistry const &_This, tf_CKey const &_ToFind);
 
 		template <typename tf_CIterator, typename tf_CKey>
 		static void fs_FindIterator(tf_CIterator &_Iterator, tf_CKey const &_ToFind);
@@ -161,7 +161,7 @@ namespace NMib::NContainer
 		void f_Consume(tf_CStream &_Stream, TCRegistryStringTable<t_CStr, tf_CIndex> const &_StringTable);
 
 		template <typename tf_CRegistry, typename tf_CStr>
-		static tf_CRegistry *fs_FindEqual(tf_CRegistry const &_This, tf_CStr const &_ToFind);
+		static tf_CRegistry *fs_FindEqual(DMibReturnsPart() tf_CRegistry const &_This, tf_CStr const &_ToFind);
 
 		template <typename tf_CIterator, typename tf_CStr>
 		static void fs_FindIterator(tf_CIterator &_Iterator, tf_CStr const &_ToFind);
