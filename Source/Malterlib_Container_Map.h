@@ -517,7 +517,7 @@ namespace NMib::NContainer
 
 		DMibNoUniqueAddress t_CAllocator mp_Allocator;
 		DMibNoUniqueAddress CNodeCompare mp_Compare;
-		CAVLTree mp_Tree;
+		DMibOwnsLinked CAVLTree mp_Tree;
 	};
 
 	template <typename t_CType>

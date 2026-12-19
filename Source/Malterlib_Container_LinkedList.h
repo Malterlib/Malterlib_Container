@@ -311,7 +311,7 @@ namespace NMib::NContainer
 			CLocalData(CAllocatorConstructTag const &_Allocator, tfp_CParams && ...p_Params);
 			CLocalData &operator = (CLocalData &&_Other) = default;
 
-			CList m_List;
+			DMibOwnsLinked CList m_List;
 		};
 
 		template <typename tf_CType, typename ...tfp_CParams>

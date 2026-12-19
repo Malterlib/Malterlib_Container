@@ -130,7 +130,7 @@ namespace NMib::NContainer
 			template <typename tf_CStream>
 			void f_Consume(tf_CStream &_Stream);
 
-			CTree m_Tree;
+			DMibOwnsLinked CTree m_Tree;
 		};
 
 		struct CChildren_PreserveOrder
@@ -174,8 +174,8 @@ namespace NMib::NContainer
 			template <typename tf_CStream>
 			void f_Consume(tf_CStream &_Stream);
 
-			CLinkedList m_ChildrenOrder;
-			CTree m_Tree;
+			DMibOwnsLinked CLinkedList m_ChildrenOrder;
+			DMibOwnsLinked CTree m_Tree;
 		};
 
 		struct CPreserveParseContext

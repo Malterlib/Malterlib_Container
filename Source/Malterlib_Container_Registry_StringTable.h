@@ -43,7 +43,7 @@ namespace NMib::NContainer
 		};
 
 		NContainer::TCMap<t_CStr, CIndex> mp_Strings;
-		NIntrusive::TCAVLTree<&CIndex::m_IndexLink, typename CIndex::CCompare_Index> mp_IndexToString;
+		DMibOwnsLinked NIntrusive::TCAVLTree<&CIndex::m_IndexLink, typename CIndex::CCompare_Index> mp_IndexToString;
 		t_CIndex mp_CurrentIndex;
 	};
 }
