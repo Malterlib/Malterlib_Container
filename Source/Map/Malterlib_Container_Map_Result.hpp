@@ -30,7 +30,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CReturnType>
-	inline_small TCMapResult<t_CReturnType>::TCMapResult(t_CReturnType _Return, bool _bWasCreated)
+	inline_small TCMapResult<t_CReturnType>::TCMapResult(DMibKeepsArgument t_CReturnType _Return, bool _bWasCreated)
 		: mp_Return(_Return)
 		, mp_bWasCreated(_bWasCreated)
 	{

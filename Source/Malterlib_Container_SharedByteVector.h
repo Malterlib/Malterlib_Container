@@ -19,7 +19,7 @@ namespace NMib::NContainer
 		explicit CSharedByteVector(NStorage::TCSharedPointer<CIOByteVector const> &&_pVector);
 		explicit CSharedByteVector(NStorage::TCSharedPointer<CIOByteVector const> const &_pVector);
 
-		CSharedByteVector(void const *_pData, umint _nBytes, NStorage::TCSharedPointer<CVirtualDestroyBase const> &&_pOwner);
+		CSharedByteVector(DMibKeepsArgument void const *_pData, umint _nBytes, NStorage::TCSharedPointer<CVirtualDestroyBase const> &&_pOwner);
 		CSharedByteVector(NStorage::TCSharedPointer<CIOByteVector const> const &_pVector, umint _Offset, umint _nBytes);
 		CSharedByteVector(CSharedByteVector const &_Other, umint _Offset, umint _nBytes);
 

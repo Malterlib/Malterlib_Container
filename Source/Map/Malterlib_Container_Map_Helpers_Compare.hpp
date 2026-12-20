@@ -44,7 +44,7 @@ namespace NMib::NContainer::NPrivate
 			return _Left <=> _Right;
 		}
 
-		t_CKey const &operator () (t_CNode const &_Left) const
+		t_CKey const &operator () (DMibReturnsPart() t_CNode const &_Left) const
 		{
 			return _Left.mp_Key;
 		}

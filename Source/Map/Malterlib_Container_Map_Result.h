@@ -23,7 +23,7 @@ namespace NMib::NContainer
 		template <typename t_CMap>
 		friend struct NPrivate::TCMapConditionalMapper;
 
-		inline_small TCMapResult(t_CReturnType _Return, bool _bWasCreated);
+		inline_small TCMapResult(DMibKeepsArgument t_CReturnType _Return, bool _bWasCreated);
 
 		t_CReturnType mp_Return;
 		bool mp_bWasCreated;

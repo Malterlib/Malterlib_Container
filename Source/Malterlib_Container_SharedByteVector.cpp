@@ -89,7 +89,7 @@ namespace NMib::NContainer
 	{
 	}
 
-	CSharedByteVector::CSharedByteVector(void const *_pData, umint _nBytes, NStorage::TCSharedPointer<CVirtualDestroyBase const> &&_pOwner)
+	CSharedByteVector::CSharedByteVector(DMibKeepsArgument void const *_pData, umint _nBytes, NStorage::TCSharedPointer<CVirtualDestroyBase const> &&_pOwner)
 		: mp_pData((uint8 const *)_pData)
 		, mp_nBytes(_nBytes)
 		, mp_pOwner(fg_Move(_pOwner))
