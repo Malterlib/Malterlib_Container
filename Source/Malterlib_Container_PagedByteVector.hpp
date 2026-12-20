@@ -73,7 +73,7 @@ namespace NMib::NContainer
 
 	// tf_FReader is of the format: bool (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 	template <typename tf_FMutate>
-	bool CPagedByteVector::f_Mutate(umint _iStart, umint _nBytes, tf_FMutate &&_fMutate) const
+	bool CPagedByteVector::f_Mutate(umint _iStart, umint _nBytes, DMibRunsGivenFunctionInPlace tf_FMutate &&_fMutate) const
 	{
 		if ((_nBytes + _iStart) > mp_nBytes)
 			return false;
@@ -119,14 +119,14 @@ namespace NMib::NContainer
 
 	// tf_FReader is of the format: bool (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 	template <typename tf_FReader>
-	bool CPagedByteVector::f_ReadBack(umint _nBytes, tf_FReader &&_fReader) const
+	bool CPagedByteVector::f_ReadBack(umint _nBytes, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const
 	{
 		return f_Read(mp_nBytes - _nBytes, _nBytes, fg_Forward<tf_FReader>(_fReader));
 	}
 
 	// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes, umint _nTotalBytes)
 	template <typename tf_FReader>
-	bool CPagedByteVector::f_ReadFrontUntil(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, tf_FReader &&_fReader) const
+	bool CPagedByteVector::f_ReadFrontUntil(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const
 	{
 		umint iEnd;
 
@@ -166,7 +166,7 @@ namespace NMib::NContainer
 
 	// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes, umint _nTotalBytes)
 	template <typename tf_FReader>
-	CPagedByteVector::EMatchResult CPagedByteVector::f_ReadFrontUntilEx(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, tf_FReader &&_fReader) const
+	CPagedByteVector::EMatchResult CPagedByteVector::f_ReadFrontUntilEx(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const
 	{
 		umint iEnd = f_GetLen();
 		EMatchResult Result = f_FindFrontEx(_pMatch, _nMatchBytes, iEnd);

@@ -53,7 +53,7 @@ namespace NMib::NContainer
 
 		// tf_FReader is of the format: void (umint _iStart, uint8  *_pPtr, umint _nBytes)
 		template <typename tf_FReader>
-		inline bool f_Mutate(umint _iStart, umint _nBytes, tf_FReader &&_fReader) const;
+		inline bool f_Mutate(umint _iStart, umint _nBytes, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 		template <typename tf_FReader>
@@ -65,13 +65,13 @@ namespace NMib::NContainer
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes)
 		template <typename tf_FReader>
-		inline bool f_ReadBack(umint _nBytes, tf_FReader &&_fReader) const;
+		inline bool f_ReadBack(umint _nBytes, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		bool f_FindFront(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos) const;
 
 		// tf_FReader is of the format: void (umint _iStart, uint8 const *_pPtr, umint _nBytes, umint _nTotalBytes)
 		template <typename tf_FReader>
-		inline bool f_ReadFrontUntil(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, tf_FReader &&_fReader) const;
+		inline bool f_ReadFrontUntil(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		// Searches from the front for _pMatch.
 		// If a full match is found EMatchResult_Full is returned and o_iPos is set to the offset of
@@ -89,7 +89,7 @@ namespace NMib::NContainer
 		// with a partial match for _pMatch, or (differing from f_ReadFrontUntil above) the buffer ends.
 		// Return value works the same as for f_FindFrontEx
 		template <typename tf_FReader>
-		inline EMatchResult f_ReadFrontUntilEx(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, tf_FReader &&_fReader) const;
+		inline EMatchResult f_ReadFrontUntilEx(uint8 const *_pMatch, umint _nMatchBytes, umint &o_iPos, DMibRunsGivenFunctionInPlace tf_FReader &&_fReader) const;
 
 		EMatchResult f_StartsWithEx(uint8 const *_pMatch, umint _nMatchBytes);
 
