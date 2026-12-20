@@ -195,15 +195,15 @@ namespace NMib::NContainer
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_InsertAfter);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, t_CData const &_InsertAfter);
-		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, t_CData const &_InsertAfter);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, t_CData const &_InsertAfter);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData const &_InsertAfter);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -219,15 +219,15 @@ namespace NMib::NContainer
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_InsertBefore);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, t_CData const &_InsertBefore);
-		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, t_CData const &_InsertBefore);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, t_CData const &_InsertBefore);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, t_CData const &_InsertBefore);
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 

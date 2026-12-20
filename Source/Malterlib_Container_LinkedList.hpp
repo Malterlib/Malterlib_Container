@@ -640,7 +640,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fp_Create();
@@ -649,7 +649,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData &_ToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fp_Create(_ToInsert);
@@ -658,7 +658,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData &&_ToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fp_Create(fg_Move(_ToInsert));
@@ -667,7 +667,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData const &_ToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fp_Create(_ToInsert);
@@ -676,7 +676,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData *_pToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fsp_MemberFromData(*_pToInsert);
@@ -685,7 +685,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData const *_pToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fsp_MemberFromData(*_pToInsert);
@@ -695,7 +695,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator>
 	template <typename tf_CType, typename ...tfp_CParams>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertAfter)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertAfter);
 		CMember *pData = fp_Create(fg_Move(_ToInsert));
@@ -761,7 +761,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fp_Create();
@@ -770,7 +770,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData &_ToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fp_Create(_ToInsert);
@@ -779,7 +779,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData &&_ToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fp_Create(fg_Move(_ToInsert));
@@ -788,7 +788,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData const &_ToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fp_Create(_ToInsert);
@@ -797,7 +797,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData *_pToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fsp_MemberFromData(*_pToInsert);
@@ -806,7 +806,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData const *_pToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fsp_MemberFromData(*_pToInsert);
@@ -816,7 +816,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator>
 	template <typename tf_CType, typename ...tfp_CParams>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertBefore)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore)
 	{
 		CMember *pMember = fsp_MemberFromData(_InsertBefore);
 		CMember *pData = fp_Create(fg_Move(_ToInsert));
