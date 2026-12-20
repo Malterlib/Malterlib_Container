@@ -302,7 +302,7 @@ namespace NMib::NContainer
 		TCRegistry &f_SetContents(TCRegistry &&_Source);
 
 		template <typename tf_CParseContext>
-		void f_ParseStrWithContext(tf_CParseContext &_ParseContext, t_CStr const &_Text, t_CStr const &_File = t_CStr());
+		void f_ParseStrWithContext(tf_CParseContext &_ParseContext, DMibKeepsArgument t_CStr const &_Text, t_CStr const &_File = t_CStr());
 		void f_ParseStr(t_CStr const &_Text, t_CStr const &_File = t_CStr());
 		void f_Parse(NStream::CBinaryStream &_Stream, t_CStr const &_File = t_CStr());
 		void f_ParseLaxStr(t_CStr const &_Text, t_CStr const &_File = t_CStr());
@@ -415,9 +415,9 @@ namespace NMib::NContainer
 		template <typename tf_CParseContext>
 		static bool fsp_ParseToEndOfComment(ch8 const * &o_pParse, tf_CParseContext &_ParseContext);
 		template <bool tf_bAllowLineBreakInEscapedString, typename tf_CParseContext>
-		ch8 const *fp_ParseRecursive(ch8 const *_pParse, tf_CParseContext &_ParseContext);
+		ch8 const *fp_ParseRecursive(DMibKeepsArgument ch8 const *_pParse, tf_CParseContext &_ParseContext);
 		template <bool tf_bAllowLineBreakInEscapedString, typename tf_CParseContext>
-		void fp_Parse(ch8 const *_pParse, tf_CParseContext &_ParseContext);
+		void fp_Parse(DMibKeepsArgument ch8 const *_pParse, tf_CParseContext &_ParseContext);
 		template <bool tf_bEscapeNewLines, typename tf_CStr>
 		static void fsp_GetEscapedStrAppend(t_CStr const &_Str, tf_CStr &_Dest, bool _bForceEscape, t_CStr const &_PreData, ch8 const *_pNewLine);
 		template <typename tf_CStr>

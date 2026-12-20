@@ -159,7 +159,7 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	template <bool tf_bAllowLineBreakInEscapedString, typename tf_CParseContext>
-	ch8 const *TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_ParseRecursive(ch8 const *_pParse, tf_CParseContext &_ParseContext)
+	ch8 const *TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_ParseRecursive(DMibKeepsArgument ch8 const *_pParse, tf_CParseContext &_ParseContext)
 	{
 		ch8 const *pParse = _pParse;
 		auto Current = *pParse;
@@ -487,7 +487,7 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	template <bool tf_bAllowLineBreakInEscapedString, typename tf_CParseContext>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_Parse(ch8 const *_pParse, tf_CParseContext &_ParseContext)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_Parse(DMibKeepsArgument ch8 const *_pParse, tf_CParseContext &_ParseContext)
 	{
 		ch8 const *pParse = fp_ParseRecursive<tf_bAllowLineBreakInEscapedString>(_pParse, _ParseContext);
 		if (*pParse == '}')
@@ -525,7 +525,7 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	template <typename tf_CParseContext>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_ParseStrWithContext(tf_CParseContext &_ParseContext, t_CStr const &_Text, t_CStr const &_File)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_ParseStrWithContext(tf_CParseContext &_ParseContext, DMibKeepsArgument t_CStr const &_Text, t_CStr const &_File)
 	{
 		// Remove anything existing
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
