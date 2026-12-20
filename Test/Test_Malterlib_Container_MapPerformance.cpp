@@ -92,9 +92,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeysSorted
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries = 5
 				)
 				const
@@ -104,9 +104,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeysRandom
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries
 				)
 				const
@@ -116,9 +116,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeysLinear
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries
 				)
 				const
@@ -128,9 +128,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeys
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries = 5
 				)
 				const
@@ -140,9 +140,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeyValuesRandom
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries
 				)
 				const
@@ -152,9 +152,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeyValuesLinear
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries
 				)
 				const
@@ -164,9 +164,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeyValues
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries = 5
 				)
 				const
@@ -842,9 +842,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeysSorted
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -859,9 +859,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeysRandom
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -889,9 +889,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeysLinear
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -917,9 +917,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeys
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -934,9 +934,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeyValuesRandom
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -964,9 +964,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeyValuesLinear
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
@@ -992,9 +992,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeyValues
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
