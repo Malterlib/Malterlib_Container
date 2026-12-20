@@ -187,7 +187,7 @@ namespace NMib::NContainer
 	// temporarily violated during population: counts, indexes, and calibrator state are incomplete).
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_FPopulate>
-	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_BulkInsert(umint _Count, tf_FPopulate &&_fPopulate)
+	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_BulkInsert(umint _Count, DMibRunsGivenFunctionInPlace tf_FPopulate &&_fPopulate)
 	{
 		if (_Count == 0)
 			return;

@@ -8,7 +8,7 @@ namespace NMib::NContainer
 	// f_Every - Returns true if ALL elements satisfy predicate
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FPredicate>
-	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_Every(tf_FPredicate &&_fPredicate) const
+	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_Every(DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate) const
 	{
 		if (!mp_StaticData.m_pData)
 			return true;
@@ -28,7 +28,7 @@ namespace NMib::NContainer
 	// f_Some - Returns true if ANY element satisfies predicate
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FPredicate>
-	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_Some(tf_FPredicate &&_fPredicate) const
+	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_Some(DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate) const
 	{
 		if (!mp_StaticData.m_pData)
 			return false;
@@ -48,7 +48,7 @@ namespace NMib::NContainer
 	// f_Reduce (with initial accumulator)
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FReducer, typename tf_CAccumulator>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Reduce(this tf_CThis &&_This, tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Reduce(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator)
 	{
 		umint Len = 0;
 		NTraits::TCCopyQualifiers<NTraits::TCRemoveReference<tf_CThis>, t_CData> *pArray = nullptr;
@@ -85,7 +85,7 @@ namespace NMib::NContainer
 	// f_Reduce (without initial accumulator)
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FReducer>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Reduce(this tf_CThis &&_This, tf_FReducer &&_fReducer)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Reduce(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer)
 	{
 		umint Len = 0;
 		NTraits::TCCopyQualifiers<NTraits::TCRemoveReference<tf_CThis>, t_CData> *pArray = nullptr;
@@ -110,7 +110,7 @@ namespace NMib::NContainer
 	// f_ReduceRight (with initial accumulator)
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FReducer, typename tf_CAccumulator>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_ReduceRight(this tf_CThis &&_This, tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_ReduceRight(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator)
 	{
 		umint Len = 0;
 		NTraits::TCCopyQualifiers<NTraits::TCRemoveReference<tf_CThis>, t_CData> *pArray = nullptr;
@@ -167,7 +167,7 @@ namespace NMib::NContainer
 	// f_ReduceRight (without initial accumulator)
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FReducer>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_ReduceRight(this tf_CThis &&_This, tf_FReducer &&_fReducer)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_ReduceRight(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer)
 	{
 		umint Len = 0;
 		NTraits::TCCopyQualifiers<NTraits::TCRemoveReference<tf_CThis>, t_CData> *pArray = nullptr;

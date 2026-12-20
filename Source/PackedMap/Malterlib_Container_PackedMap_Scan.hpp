@@ -8,7 +8,7 @@ namespace NMib::NContainer
 	// Scan-optimized traversal over clustered segments
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_FOnEntry>
-	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_Scan(tf_FOnEntry &&_fOnEntry) const
+	constexpr void TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_Scan(DMibRunsGivenFunctionInPlace tf_FOnEntry &&_fOnEntry) const
 	{
 		static constexpr bool c_bEarlyExit = requires (t_CKey const &_Key, t_CValue const &_Value)
 			{

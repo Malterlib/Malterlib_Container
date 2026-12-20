@@ -319,7 +319,7 @@ namespace NMib::NContainer
 		template <typename tf_CType>
 		aint f_Contains(tf_CType const &_Data) const;
 		template <typename tf_FUnaryPredicate>
-		aint f_ContainsIf(tf_FUnaryPredicate &&_fPredicate) const;
+		aint f_ContainsIf(DMibRunsGivenFunctionInPlace tf_FUnaryPredicate &&_fPredicate) const;
 		template <typename tf_FCompare, typename tf_CFind>
 		aint f_BinarySearch(tf_FCompare &&_fCompare, tf_CFind const &_ToFind, aint _nMax = -1) const;
 		template <typename tf_CFind>
@@ -342,28 +342,28 @@ namespace NMib::NContainer
 		DMibRemovesEntries TCVector f_Reverse() &&;
 
 		template <typename tf_CThis, typename tf_FTransform>
-		DMibRemovesEntries auto f_Map(this tf_CThis &&_This, tf_FTransform &&_fTransform);
+		DMibRemovesEntries auto f_Map(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FTransform &&_fTransform);
 
 		template <typename tf_CThis, typename tf_FPredicate>
-		DMibRemovesEntries auto f_Filter(this tf_CThis &&_This, tf_FPredicate &&_fPredicate);
+		DMibRemovesEntries auto f_Filter(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate);
 
 		template <typename tf_FPredicate>
-		bool f_Every(tf_FPredicate &&_fPredicate) const;
+		bool f_Every(DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate) const;
 
 		template <typename tf_FPredicate>
-		bool f_Some(tf_FPredicate &&_fPredicate) const;
+		bool f_Some(DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate) const;
 
 		template <typename tf_CThis, typename tf_FReducer, typename tf_CAccumulator>
-		DMibRemovesEntries auto f_Reduce(this tf_CThis &&_This, tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator);
+		DMibRemovesEntries auto f_Reduce(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator);
 
 		template <typename tf_CThis, typename tf_FReducer>
-		DMibRemovesEntries auto f_Reduce(this tf_CThis &&_This, tf_FReducer &&_fReducer);
+		DMibRemovesEntries auto f_Reduce(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer);
 
 		template <typename tf_CThis, typename tf_FReducer, typename tf_CAccumulator>
-		DMibRemovesEntries auto f_ReduceRight(this tf_CThis &&_This, tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator);
+		DMibRemovesEntries auto f_ReduceRight(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer, tf_CAccumulator &&_Accumulator);
 
 		template <typename tf_CThis, typename tf_FReducer>
-		DMibRemovesEntries auto f_ReduceRight(this tf_CThis &&_This, tf_FReducer &&_fReducer);
+		DMibRemovesEntries auto f_ReduceRight(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FReducer &&_fReducer);
 
 		template <typename tf_COption>
 		bool f_FormatParseOption(CFormatOptions &_Options, tf_COption &_Option) const;

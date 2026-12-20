@@ -245,7 +245,7 @@ namespace NMib::NContainer
 		// The map must not be accessed from within the populate functor.
 		// Same exception-safety guarantee as f_Insert().
 		template <typename tf_FPopulate>
-		constexpr void f_BulkInsert(umint _Count, tf_FPopulate &&_fPopulate);
+		constexpr void f_BulkInsert(umint _Count, DMibRunsGivenFunctionInPlace tf_FPopulate &&_fPopulate);
 
 		// Find operations
 		template <typename tf_CKey>
@@ -324,7 +324,7 @@ namespace NMib::NContainer
 
 		// Scan-optimized traversal (clusters across segment pairs)
 		template <typename tf_FOnEntry>
-		constexpr void f_Scan(tf_FOnEntry &&_fOnEntry) const;
+		constexpr void f_Scan(DMibRunsGivenFunctionInPlace tf_FOnEntry &&_fOnEntry) const;
 
 		// Debug validation (returns false on invariant violation)
 		constexpr bool f_Debug_Validate(NStr::CStr *_pOutError = nullptr) const;

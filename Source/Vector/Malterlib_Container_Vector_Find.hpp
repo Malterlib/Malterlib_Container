@@ -22,7 +22,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FUnaryPredicate>
-	aint TCVector<t_CData, t_CAllocator, t_COptions>::f_ContainsIf(tf_FUnaryPredicate &&_fPredicate) const
+	aint TCVector<t_CData, t_CAllocator, t_COptions>::f_ContainsIf(DMibRunsGivenFunctionInPlace tf_FUnaryPredicate &&_fPredicate) const
 	{
 		aint Len = f_GetLen();
 		t_CData const *pArray = f_GetArray();

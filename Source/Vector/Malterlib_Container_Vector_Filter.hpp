@@ -7,7 +7,7 @@ namespace NMib::NContainer
 {
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FPredicate>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Filter(this tf_CThis &&_This, tf_FPredicate &&_fPredicate)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Filter(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FPredicate &&_fPredicate)
 	{
 		TCVector Ret;
 		if (_This.f_IsEmpty())

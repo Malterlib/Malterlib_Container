@@ -8,7 +8,7 @@ namespace NMib::NContainer
 	// f_Map - Transform each element
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_CThis, typename tf_FTransform>
-	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Map(this tf_CThis &&_This, tf_FTransform &&_fTransform)
+	auto TCVector<t_CData, t_CAllocator, t_COptions>::f_Map(this tf_CThis &&_This, DMibRunsGivenFunctionInPlace tf_FTransform &&_fTransform)
 	{
 		umint Len = _This.f_GetLen();
 		auto pSrc = _This.f_GetArray();
