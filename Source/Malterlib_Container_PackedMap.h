@@ -638,6 +638,12 @@ namespace NMib::NContainer
 
 		template <typename tf_CKey>
 		static constexpr umint fsp_FindEqualSlot(CPackedMapData const *_pData, t_CCompare const &_Compare, tf_CKey const &_Key) noexcept;
+		template <typename tf_CKey>
+		static constexpr umint fsp_FindSmallestGreaterThanEqualSlot(CPackedMapData const *_pData, t_CCompare const &_Compare, tf_CKey const &_Key) noexcept;
+		template <typename tf_CKey>
+		static constexpr umint fsp_FindLargestLessThanEqualSlot(CPackedMapData const *_pData, t_CCompare const &_Compare, tf_CKey const &_Key) noexcept;
+		static constexpr umint fsp_FindSmallestSlot(CPackedMapData const *_pData) noexcept;
+		static constexpr umint fsp_FindLargestSlot(CPackedMapData const *_pData) noexcept;
 
 		static constexpr umint fsp_ComputeRank(CPackedMapData const *_pData, umint _iSegment, umint _iLocalPos) noexcept;
 		static constexpr umint fsp_FindSlotByRank(CPackedMapData const *_pData, umint _Rank) noexcept;

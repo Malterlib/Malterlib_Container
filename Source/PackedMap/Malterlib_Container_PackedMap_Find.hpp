@@ -533,20 +533,22 @@ namespace NMib::NContainer
 	// Find smallest greater than or equal
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_CKey>
-	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) noexcept
+	constexpr auto TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::fsp_FindSmallestGreaterThanEqualSlot
+		(
+			CPackedMapData const *_pData
+			, t_CCompare const &_Compare
+			, tf_CKey const &_Key
+		)
+		noexcept
+		-> umint
 	{
-		auto *pData = mp_pData;
-		if (!pData)
-			return nullptr;
+		auto Result = fsp_Find(_pData, _Compare, _Key);
 
-		auto Result = fsp_Find(pData, mp_Compare, _Key);
-
-		auto *pMeta = pData->m_pSegmentMeta;
-		auto *pValues = pData->m_pValues;
+		auto *pMeta = _pData->m_pSegmentMeta;
 
 		// If found exact match, return it
 		if (Result.m_bExists)
-			return &pValues[Result.m_iSlot];
+			return Result.m_iSlot;
 
 		// Otherwise, Result.m_iLocalPos is the insertion position
 		umint Count = pMeta[Result.m_iSegment].m_Count;
@@ -555,28 +557,90 @@ namespace NMib::NContainer
 		if (Result.m_iLocalPos < Count)
 		{
 			umint iFirst = fsp_GetSegmentFirstSlot(Result.m_iSegment, Count);
-			return &pValues[iFirst + Result.m_iLocalPos];
+			return iFirst + Result.m_iLocalPos;
 		}
 
 		// Look for first element in the next non-empty segment via the static index
-		umint iSeg = fsp_FindNextNonEmptySegment(pData, Result.m_iSegment);
-		if (iSeg < pData->m_nSegments)
+		umint iSeg = fsp_FindNextNonEmptySegment(_pData, Result.m_iSegment);
+		if (iSeg < _pData->m_nSegments)
 		{
 			umint iFirst = fsp_GetSegmentFirstSlot(iSeg, pMeta[iSeg].m_Count);
-			return &pValues[iFirst];
+			return iFirst;
 		}
 
-		return nullptr;
+		return ~umint(0);
+	}
+
+	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
+	template <typename tf_CKey>
+	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) noexcept
+	{
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindSmallestGreaterThanEqualSlot(pData, mp_Compare, _Key);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_CKey>
 	constexpr t_CValue const *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const noexcept
 	{
-		return const_cast<TCPackedMap *>(this)->f_FindSmallestGreaterThanEqual(fg_Forward<tf_CKey>(_Key));
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindSmallestGreaterThanEqualSlot(pData, mp_Compare, _Key);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	// Find largest less than or equal
+	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
+	template <typename tf_CKey>
+	constexpr auto TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::fsp_FindLargestLessThanEqualSlot
+		(
+			CPackedMapData const *_pData
+			, t_CCompare const &_Compare
+			, tf_CKey const &_Key
+		)
+		noexcept
+		-> umint
+	{
+		auto Result = fsp_Find(_pData, _Compare, _Key);
+
+		auto *pMeta = _pData->m_pSegmentMeta;
+
+		// If found exact match, return it
+		if (Result.m_bExists)
+			return Result.m_iSlot;
+
+		// Otherwise, Result.m_iLocalPos is insertion position, so previous element is largest <= key
+		if (Result.m_iLocalPos > 0)
+		{
+			umint Count = pMeta[Result.m_iSegment].m_Count;
+			umint iFirst = fsp_GetSegmentFirstSlot(Result.m_iSegment, Count);
+			return iFirst + Result.m_iLocalPos - 1;
+		}
+
+		// Look for the last element in the previous non-empty segment via the static index
+		umint iSeg = fsp_FindPrevNonEmptySegment(_pData, Result.m_iSegment);
+		if (iSeg < _pData->m_nSegments)
+		{
+			umint Count = pMeta[iSeg].m_Count;
+			umint iFirst = fsp_GetSegmentFirstSlot(iSeg, Count);
+			return iFirst + Count - 1;
+		}
+
+		return ~umint(0);
+	}
+
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_CKey>
 	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindLargestLessThanEqual(tf_CKey &&_Key) noexcept
@@ -585,100 +649,126 @@ namespace NMib::NContainer
 		if (!pData)
 			return nullptr;
 
-		auto Result = fsp_Find(pData, mp_Compare, _Key);
+		umint iSlot = fsp_FindLargestLessThanEqualSlot(pData, mp_Compare, _Key);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
 
-		auto *pMeta = pData->m_pSegmentMeta;
-		auto *pValues = pData->m_pValues;
-
-		// If found exact match, return it
-		if (Result.m_bExists)
-			return &pValues[Result.m_iSlot];
-
-		// Otherwise, Result.m_iLocalPos is insertion position, so previous element is largest <= key
-		if (Result.m_iLocalPos > 0)
-		{
-			umint Count = pMeta[Result.m_iSegment].m_Count;
-			umint iFirst = fsp_GetSegmentFirstSlot(Result.m_iSegment, Count);
-			return &pValues[iFirst + Result.m_iLocalPos - 1];
-		}
-
-		// Look for the last element in the previous non-empty segment via the static index
-		umint iSeg = fsp_FindPrevNonEmptySegment(pData, Result.m_iSegment);
-		if (iSeg < pData->m_nSegments)
-		{
-			umint Count = pMeta[iSeg].m_Count;
-			umint iFirst = fsp_GetSegmentFirstSlot(iSeg, Count);
-			return &pValues[iFirst + Count - 1];
-		}
-
-		return nullptr;
+		return &pData->m_pValues[iSlot];
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	template <typename tf_CKey>
 	constexpr t_CValue const *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindLargestLessThanEqual(tf_CKey &&_Key) const noexcept
 	{
-		return const_cast<TCPackedMap *>(this)->f_FindLargestLessThanEqual(fg_Forward<tf_CKey>(_Key));
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindLargestLessThanEqualSlot(pData, mp_Compare, _Key);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	// Find smallest
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
-	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallest() noexcept
+	constexpr umint TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::fsp_FindSmallestSlot(CPackedMapData const *_pData) noexcept
 	{
-		auto *pData = mp_pData;
-		if (!pData || pData->m_nElements == 0)
-			return nullptr;
+		if (_pData->m_nElements == 0)
+			return ~umint(0);
 
-		auto *pMeta = pData->m_pSegmentMeta;
-		auto *pValues = pData->m_pValues;
+		auto *pMeta = _pData->m_pSegmentMeta;
 
-		for (umint iSeg = 0; iSeg < pData->m_nSegments; ++iSeg)
+		for (umint iSeg = 0; iSeg < _pData->m_nSegments; ++iSeg)
 		{
 			if (pMeta[iSeg].m_Count > 0)
 			{
 				umint iFirst = fsp_GetSegmentFirstSlot(iSeg, pMeta[iSeg].m_Count);
-				return &pValues[iFirst];
+				return iFirst;
 			}
 		}
 
-		return nullptr;
+		return ~umint(0);
+	}
+
+	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
+	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallest() noexcept
+	{
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindSmallestSlot(pData);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr t_CValue const *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindSmallest() const noexcept
 	{
-		return const_cast<TCPackedMap *>(this)->f_FindSmallest();
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindSmallestSlot(pData);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	// Find largest
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
-	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindLargest() noexcept
+	constexpr umint TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::fsp_FindLargestSlot(CPackedMapData const *_pData) noexcept
 	{
-		auto *pData = mp_pData;
-		if (!pData || pData->m_nElements == 0)
-			return nullptr;
+		if (_pData->m_nElements == 0)
+			return ~umint(0);
 
-		auto *pMeta = pData->m_pSegmentMeta;
-		auto *pValues = pData->m_pValues;
+		auto *pMeta = _pData->m_pSegmentMeta;
 
 		// Use safe reverse loop pattern for unsigned umint
-		for (umint iSeg = pData->m_nSegments; iSeg-- > 0;)
+		for (umint iSeg = _pData->m_nSegments; iSeg-- > 0;)
 		{
 			if (pMeta[iSeg].m_Count > 0)
 			{
 				umint Count = pMeta[iSeg].m_Count;
 				umint iFirst = fsp_GetSegmentFirstSlot(iSeg, Count);
-				return &pValues[iFirst + Count - 1];
+				return iFirst + Count - 1;
 			}
 		}
 
-		return nullptr;
+		return ~umint(0);
+	}
+
+	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
+	constexpr t_CValue *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindLargest() noexcept
+	{
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindLargestSlot(pData);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr t_CValue const *TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::f_FindLargest() const noexcept
 	{
-		return const_cast<TCPackedMap *>(this)->f_FindLargest();
+		auto *pData = mp_pData;
+		if (!pData)
+			return nullptr;
+
+		umint iSlot = fsp_FindLargestSlot(pData);
+		if (iSlot >= pData->m_Capacity)
+			return nullptr;
+
+		return &pData->m_pValues[iSlot];
 	}
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
