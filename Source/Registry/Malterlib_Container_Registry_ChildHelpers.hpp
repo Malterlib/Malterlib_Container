@@ -80,14 +80,14 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_Sorted::f_Insert(TCRegistry *_pReg)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_Sorted::f_Insert(DMibUnlinksEntry TCRegistry *_pReg)
 	{
 		m_Tree.f_Insert(_pReg);
 	}
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_Sorted::f_Insert(TCRegistry *_pReg, TCRegistry *_pAfter)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_Sorted::f_Insert(DMibUnlinksEntry TCRegistry *_pReg, TCRegistry *_pAfter)
 	{
 		m_Tree.f_Insert(_pReg);
 	}
@@ -151,7 +151,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_PreserveOrder::f_Insert(TCRegistry *_pReg)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_PreserveOrder::f_Insert(DMibUnlinksEntry TCRegistry *_pReg)
 	{
 		m_Tree.f_Insert(_pReg);
 		m_ChildrenOrder.f_Insert(_pReg);
@@ -159,7 +159,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_PreserveOrder::f_Insert(TCRegistry *_pReg, TCRegistry *_pAfter)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::CChildren_PreserveOrder::f_Insert(DMibUnlinksEntry TCRegistry *_pReg, TCRegistry *_pAfter)
 	{
 		m_Tree.f_Insert(_pReg);
 		if (_pAfter)

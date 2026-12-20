@@ -121,8 +121,8 @@ namespace NMib::NContainer
 			CChildren_Sorted &operator = (CChildren_Sorted &&_Other);
 
 			CIterator f_GetIterator() const;
-			void f_Insert(TCRegistry *_pReg);
-			void f_Insert(TCRegistry *_pReg, TCRegistry *_pAfter);
+			void f_Insert(DMibUnlinksEntry TCRegistry *_pReg);
+			void f_Insert(DMibUnlinksEntry TCRegistry *_pReg, TCRegistry *_pAfter);
 			void f_Remove(TCRegistry *_pReg);
 
 			template <typename tf_CStream>
@@ -165,8 +165,8 @@ namespace NMib::NContainer
 
 			CIterator f_GetIterator() const;
 
-			void f_Insert(TCRegistry *_pReg);
-			void f_Insert(TCRegistry *_pReg, TCRegistry *_pAfter);
+			void f_Insert(DMibUnlinksEntry TCRegistry *_pReg);
+			void f_Insert(DMibUnlinksEntry TCRegistry *_pReg, TCRegistry *_pAfter);
 			void f_Remove(TCRegistry *_pReg);
 
 			template <typename tf_CStream>
