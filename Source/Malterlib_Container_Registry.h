@@ -256,7 +256,7 @@ namespace NMib::NContainer
 		bool f_DeleteChild(t_CStr _Name, bool _bDeleteEmptyParentDirs = false);
 		bool f_DeleteChildNoPath(t_CKey const &_Name, bool _bDeleteEmptyParentDirs = false);
 		void f_DeleteAllChildren();
-		void f_MoveChild(TCRegistry *_pChild, TCRegistry *_pAfter);
+		void f_MoveChild(DMibUnlinksEntry TCRegistry *_pChild, TCRegistry *_pAfter);
 		CTree const &f_GetChildren() const; // Only to be used for deleting iterators
 		DMibReturnsPart() CTree &f_GetChildren();
 		template <typename tf_CData, typename tf_CStr>

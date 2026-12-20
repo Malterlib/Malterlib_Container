@@ -71,7 +71,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_MoveChild(TCRegistry *_pChild, TCRegistry *_pAfter)
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_MoveChild(DMibUnlinksEntry TCRegistry *_pChild, TCRegistry *_pAfter)
 	{
 		if (_pChild->mp_pParent && _pChild->mp_ChildLink.f_IsInTree())
 			_pChild->mp_pParent->mp_Children.f_Remove(_pChild);
