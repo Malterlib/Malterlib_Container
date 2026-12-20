@@ -6,7 +6,7 @@
 namespace NMib::NContainer::NPrivate
 {
 	template <typename tf_CData>
-	static void fg_ConstructArray(tf_CData *_pDest, umint _Len, umint &o_Len)
+	static void fg_ConstructArray(DMibConstructsInPlace tf_CData *_pDest, umint _Len, umint &o_Len)
 	{
 		if constexpr (NTraits::cIsTrivialllyDefaultConstructible<tf_CData>)
 		{
@@ -26,7 +26,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData>
-	static void fg_DestroyArray(tf_CData *_pDest, umint _Len, umint &o_Len)
+	static void fg_DestroyArray(DMibEndsArgument tf_CData *_pDest, umint _Len, umint &o_Len)
 	{
 		DMibFastCheck(_Len != 0);
 		DMibFastCheck(_pDest);
@@ -59,7 +59,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData>
-	static void fg_MoveArray(tf_CData *_pDest, tf_CData *_pSrc, umint _Len)
+	static void fg_MoveArray(DMibConstructsInPlace tf_CData *_pDest, DMibMovesFromArgument tf_CData *_pSrc, umint _Len)
 	{
 		if constexpr (NTraits::cIsTriviallyMoveConstructible<tf_CData>)
 		{
@@ -86,7 +86,7 @@ namespace NMib::NContainer::NPrivate
 	}
 
 	template <typename tf_CData0, typename tf_CData1>
-	static void fg_MoveArray(tf_CData0 *_pDest, tf_CData1 *_pSrc, umint _Len)
+	static void fg_MoveArray(DMibConstructsInPlace tf_CData0 *_pDest, DMibMovesFromArgument tf_CData1 *_pSrc, umint _Len)
 	{
 #if DMibEnableSafeCheck > 0
 		auto Cleanup = g_OnScopeExit / [&]
@@ -107,7 +107,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData>
-	static void fg_CopyArray(tf_CData *_pDest, tf_CData const *_pSrc, umint _Len, umint &o_Len)
+	static void fg_CopyArray(DMibConstructsInPlace tf_CData *_pDest, tf_CData const *_pSrc, umint _Len, umint &o_Len)
 	{
 		if constexpr (NTraits::cIsTriviallyCopyConstructible<tf_CData>)
 		{
@@ -132,7 +132,7 @@ namespace NMib::NContainer::NPrivate
 	}
 
 	template <typename tf_CData0, typename tf_CData1>
-	static void fg_CopyArray(tf_CData0 *_pDest, tf_CData1 const *_pSrc, umint _Len, umint &o_Len)
+	static void fg_CopyArray(DMibConstructsInPlace tf_CData0 *_pDest, tf_CData1 const *_pSrc, umint _Len, umint &o_Len)
 	{
 		if constexpr (NTraits::cIsNothrowConstructibleWith<tf_CData0, tf_CData1 const &>)
 		{
@@ -153,7 +153,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData>
-	static void fg_MoveDestroyOverlappingArrayReverse(tf_CData *_pDest, tf_CData *_pSrc, umint _Len)
+	static void fg_MoveDestroyOverlappingArrayReverse(DMibConstructsInPlace tf_CData *_pDest, DMibEndsArgument tf_CData *_pSrc, umint _Len)
 	{
 #if DMibEnableSafeCheck > 0
 		auto Cleanup = g_OnScopeExit / [&]
@@ -198,7 +198,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData>
-	static void fg_MoveDestroyOverlappingArray(tf_CData *_pDest, tf_CData *_pSrc, umint _Len)
+	static void fg_MoveDestroyOverlappingArray(DMibConstructsInPlace tf_CData *_pDest, DMibEndsArgument tf_CData *_pSrc, umint _Len)
 	{
 #if DMibEnableSafeCheck > 0
 		auto Cleanup = g_OnScopeExit / [&]
@@ -242,7 +242,7 @@ namespace NMib::NContainer::NPrivate
 	//////
 
 	template <typename tf_CData, typename tf_CDataRight>
-	static void fg_CopyOverArray(tf_CData *_pDest, tf_CDataRight const *_pSrc, umint _Len)
+	static void fg_CopyOverArray(DMibConstructsInPlace tf_CData *_pDest, tf_CDataRight const *_pSrc, umint _Len)
 	{
 		if constexpr (NTraits::cIsSame<tf_CData, tf_CDataRight> && NTraits::cIsTriviallyCopyConstructible<tf_CData>)
 		{
@@ -301,7 +301,7 @@ namespace NMib::NContainer::NPrivate
 	}
 
 	template <typename tf_CData, typename tf_CDataRight>
-	static void fg_MoveOverArray(tf_CData *_pDest, tf_CDataRight *_pSrc, umint _Len)
+	static void fg_MoveOverArray(DMibConstructsInPlace tf_CData *_pDest, DMibMovesFromArgument tf_CDataRight *_pSrc, umint _Len)
 	{
 		if constexpr (NTraits::cIsSame<tf_CData, tf_CDataRight> && NTraits::cIsTriviallyMoveConstructible<tf_CData>)
 		{
