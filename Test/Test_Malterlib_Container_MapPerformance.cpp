@@ -80,9 +80,9 @@ namespace NMib::NMisc
 			inline_never void fp_MeasureForAllKeysRandomSorted
 				(
 					CTestPerformanceMeasure &_PerformanceMeasure
-					, tf_FOperation const &_fOperation
-					, tf_FInit const &_fInit
-					, tf_FDestruct const &_fDestruct
+					, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+					, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+					, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 					, umint _nTries
 				)
 				const
@@ -812,9 +812,9 @@ namespace NMib::NMisc
 		void CMapTester::fp_MeasureForAllKeysRandomSorted
 			(
 				CTestPerformanceMeasure &_PerformanceMeasure
-				, tf_FOperation const &_fOperation
-				, tf_FInit const &_fInit
-				, tf_FDestruct const &_fDestruct
+				, DMibRunsGivenFunctionInPlace tf_FOperation const &_fOperation
+				, DMibRunsGivenFunctionInPlace tf_FInit const &_fInit
+				, DMibRunsGivenFunctionInPlace tf_FDestruct const &_fDestruct
 				, umint _nTries
 			)
 			const
