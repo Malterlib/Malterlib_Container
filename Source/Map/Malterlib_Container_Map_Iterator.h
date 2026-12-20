@@ -6,7 +6,7 @@
 namespace NMib::NContainer::NPrivate
 {
 	template <typename t_CMap, EMapIteratorAccess t_Access, EMapIteratorFlags t_Flags>
-	struct TCMapIterator
+	struct DMibEntryIterator TCMapIterator
 	{
 		using CMap = t_CMap;
 
@@ -76,7 +76,7 @@ namespace NMib::NContainer::NPrivate
 			requires (!!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
-		TCMapIterator f_GetIterator() const
+		DMibGivesEntry TCMapIterator f_GetIterator() const
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
@@ -85,16 +85,16 @@ namespace NMib::NContainer::NPrivate
 		;
 
 		inline_medium umint f_GetLen() const;
-		inline_medium void f_Next();
-		inline_medium void f_Prev()
+		DMibKeepsEntries inline_medium void f_Next();
+		DMibKeepsEntries inline_medium void f_Prev()
 			requires (!!(t_Flags & EMapIteratorFlags_Bidirectional))
 		;
 
-		void f_Remove()
+		DMibRemovesEntries void f_Remove()
 			requires (!(t_Flags & EMapIteratorFlags_Destructive))
 		;
 
-		CNodeHandle f_ExtractNode()
+		DMibRemovesEntries CNodeHandle f_ExtractNode()
 			requires (!!(t_Flags & EMapIteratorFlags_Destructive) && !!(t_Flags & EMapIteratorFlags_Bidirectional))
 		;
 
@@ -108,8 +108,8 @@ namespace NMib::NContainer::NPrivate
 		inline_small operator CUserDataQualified * () const;
 		inline_small CUserDataQualified *operator -> () const;
 
-		inline_small void operator ++ ();
-		inline_small void operator -- ()
+		DMibKeepsEntries inline_small void operator ++ ();
+		DMibKeepsEntries inline_small void operator -- ()
 			requires (!!(t_Flags & EMapIteratorFlags_Bidirectional))
 		;
 

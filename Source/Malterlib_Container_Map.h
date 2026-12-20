@@ -26,7 +26,7 @@ namespace NMib::NContainer
 	struct TCMap;
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
-	struct TCMap
+	struct DMibEntryContainer(t_CValue) TCMap
 	{
 		using CKey = t_CKey;
 		using CValue = t_CValue;
@@ -84,24 +84,24 @@ namespace NMib::NContainer
 		{
 			CKeys(TCMap &_Map);
 
-			CKeyIterator f_GetIterator();
-			CKeyIteratorReverse f_GetIteratorReverse();
-			CKeyIteratorBidirectional f_GetIteratorBidirectional();
-			CKeyIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
+			DMibGivesEntry CKeyIterator f_GetIterator();
+			DMibGivesEntry CKeyIteratorReverse f_GetIteratorReverse();
+			DMibGivesEntry CKeyIteratorBidirectional f_GetIteratorBidirectional();
+			DMibGivesEntry CKeyIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
 
 			template <typename tf_CKey>
-			CKeyIterator f_GetIterator(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIterator f_GetIterator(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
 
 			template <typename tf_CKey>
-			CKeyIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
 
 		protected:
 			TCMap &mp_Map;
@@ -138,24 +138,24 @@ namespace NMib::NContainer
 		{
 			CEntries(TCMap &_Map);
 
-			CKeyValueIterator f_GetIterator();
-			CKeyValueIteratorReverse f_GetIteratorReverse();
-			CKeyValueIteratorBidirectional f_GetIteratorBidirectional();
-			CKeyValueIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
+			DMibGivesEntry CKeyValueIterator f_GetIterator();
+			DMibGivesEntry CKeyValueIteratorReverse f_GetIteratorReverse();
+			DMibGivesEntry CKeyValueIteratorBidirectional f_GetIteratorBidirectional();
+			DMibGivesEntry CKeyValueIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
 
 			template <typename tf_CKey>
-			CKeyValueIterator f_GetIterator(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIterator f_GetIterator(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyValueIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyValueIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
 
 			template <typename tf_CKey>
-			CKeyValueIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyValueIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
 			template <typename tf_CKey>
-			CKeyValueIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
+			DMibGivesEntry CKeyValueIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
 
 		protected:
 			TCMap &mp_Map;
@@ -192,20 +192,20 @@ namespace NMib::NContainer
 		{
 			CKeysDestructive(TCMap &&_Map);
 
-			CKeyIteratorDestructive f_GetIteratorDestructive();
-			CKeyIteratorReverseDestructive f_GetIteratorReverseDestructive();
-			CKeyIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
-			CKeyIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
+			DMibGivesEntry CKeyIteratorDestructive f_GetIteratorDestructive();
+			DMibGivesEntry CKeyIteratorReverseDestructive f_GetIteratorReverseDestructive();
+			DMibGivesEntry CKeyIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
+			DMibGivesEntry CKeyIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
 		};
 
 		struct CEntriesDestructive : public CEntries
 		{
 			CEntriesDestructive(TCMap &&_Map);
 
-			CKeyValueIteratorDestructive f_GetIteratorDestructive();
-			CKeyValueIteratorReverseDestructive f_GetIteratorReverseDestructive();
-			CKeyValueIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
-			CKeyValueIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
+			DMibGivesEntry CKeyValueIteratorDestructive f_GetIteratorDestructive();
+			DMibGivesEntry CKeyValueIteratorReverseDestructive f_GetIteratorReverseDestructive();
+			DMibGivesEntry CKeyValueIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
+			DMibGivesEntry CKeyValueIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
 		};
 
 		struct CFormatOptions
@@ -276,7 +276,7 @@ namespace NMib::NContainer
 		TCMap &operator = (TCMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator> &&_Other);
 		TCMap &operator = (TCMap &&_Other);
 
-		void f_Clear();
+		DMibRemovesEntries void f_Clear();
 
 		// The node that holds a value: the value is a member of its node, found by the member's offset
 		DMibUnverified static CNodeDestructive *fs_NodeFromData(DMibReturnsPart() DMibCastsAwayConst CUserData *_pData)
@@ -294,25 +294,25 @@ namespace NMib::NContainer
 		;
 
 		template <typename tf_CKey, typename ...tfp_CParam>
-		CUserData &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
+		DMibAddsEntry CUserData &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		template <typename tf_CKey, typename ...tfp_CParam>
-		TCMapResult<CUserData &> operator () (tf_CKey &&_Key, tfp_CParam && ...p_Params);
+		DMibAddsEntry TCMapResult<CUserData &> operator () (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		template <typename tf_CKey>
-		CUserData &f_Insert(tf_CKey &&_Key);
-		CUserData &f_Insert(CNodeHandle &&_Node);
+		DMibAddsEntry CUserData &f_Insert(tf_CKey &&_Key);
+		DMibAddsEntry CUserData &f_Insert(CNodeHandle &&_Node);
 		CUserData &f_Insert(CNodeHandle const &_Node) = delete;
 		CUserData &f_Insert(CNodeHandle &_Node) = delete;
 
-		CUserData &f_InsertOrAssign(CNodeHandle &&_Node);
+		DMibAddsEntry CUserData &f_InsertOrAssign(CNodeHandle &&_Node);
 		CUserData &f_InsertOrAssign(CNodeHandle const &_Node) = delete;
 		CUserData &f_InsertOrAssign(CNodeHandle &_Node) = delete;
 
 		template <typename tf_FDoInsert>
-		void f_BatchMap(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
+		DMibAddsEntry void f_BatchMap(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
 		template <typename tf_FDoInsert>
-		void f_BatchMapIfNotMapped(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
+		DMibAddsEntry void f_BatchMapIfNotMapped(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
 
 		template <typename tf_CKey>
 		CUserData const &operator [] (tf_CKey &&_Key) const;
@@ -323,81 +323,81 @@ namespace NMib::NContainer
 		template <typename tf_CKey>
 		CUserData const *f_FindEqual(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		CUserData *f_FindEqual(tf_CKey &&_Key);
+		DMibGivesEntry CUserData *f_FindEqual(tf_CKey &&_Key);
 
 		template <typename tf_CKey>
-		CUserData *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CUserData *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CUserData const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		CUserData *f_FindLargestLessThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CUserData *f_FindLargestLessThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CUserData const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const;
 
-		DMibReturnsPart() CUserData *f_FindSmallest();
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallest();
 		DMibReturnsPart() CUserData const *f_FindSmallest() const;
 
-		DMibReturnsPart() CUserData *f_FindLargest();
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindLargest();
 		DMibReturnsPart() CUserData const *f_FindLargest() const;
 
-		DMibReturnsPart() CUserData *f_FindAny();
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindAny();
 		DMibReturnsPart() CUserData const *f_FindAny() const;
 
-		DMibReturnsPart() t_CKey *f_FindSmallestKey();
+		DMibGivesEntryKey DMibReturnsPart() t_CKey *f_FindSmallestKey();
 		DMibReturnsPart() t_CKey const *f_FindSmallestKey() const;
-		DMibReturnsPart() t_CKey *f_FindLargestKey();
-		DMibReturnsPart() t_CKey *f_FindAnyKey();
+		DMibGivesEntryKey DMibReturnsPart() t_CKey *f_FindLargestKey();
+		DMibGivesEntryKey DMibReturnsPart() t_CKey *f_FindAnyKey();
 		DMibReturnsPart() t_CKey const *f_FindLargestKey() const;
 
-		TCMap &operator += (TCMap const &_Other);
-		TCMap &operator += (TCMap &&_Other);
-		TCMap &operator -= (TCMap const &_Other);
+		DMibAddsEntry TCMap &operator += (TCMap const &_Other);
+		DMibAddsEntry TCMap &operator += (TCMap &&_Other);
+		DMibRemovesEntries TCMap &operator -= (TCMap const &_Other);
 
 		template <typename tf_CThis>
-		TCMap f_Xor(this tf_CThis &&_This, TCMap const &_Right);
+		DMibRemovesEntries TCMap f_Xor(this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		TCMap f_Xor(this tf_CThis &&_This, TCMap &&_Right);
+		DMibRemovesEntries TCMap f_Xor(this tf_CThis &&_This, TCMap &&_Right);
 		template <typename tf_CThis>
-		TCMap operator ^ (this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntries TCMap operator ^ (this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		TCMap operator ^ (this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntries TCMap operator ^ (this tf_CThis &&_This, TCMap &&_Right);
 
 		template <typename tf_CThis>
-		TCMap f_Difference(this tf_CThis &&_This, TCMap const &_Right);
+		DMibRemovesEntries TCMap f_Difference(this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		TCMap operator - (this tf_CThis &&_This, TCMap const &_Right);
-
-		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
-		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntries TCMap operator - (this tf_CThis &&_This, TCMap const &_Right);
 
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		TCMap f_And(this tf_CThis &&_This, TCMap const &_Right);
+		DMibAddsEntry TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		TCMap f_And(this tf_CThis &&_This, TCMap &&_Right);
+		DMibAddsEntry TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
 
-		void f_Remove(DMibCastsAwayConst CUserData *_pData)
+		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
+		DMibRemovesEntries TCMap f_And(this tf_CThis &&_This, TCMap const &_Right);
+		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
+		DMibRemovesEntries TCMap f_And(this tf_CThis &&_This, TCMap &&_Right);
+
+		DMibRemovesEntries void f_Remove(DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
 		// This only makes sense when the actual pointer of the node is used for comparion
-		bool f_TryRemovePointerBasedComparison(DMibCastsAwayConst CUserData *_pData)
+		DMibRemovesEntries bool f_TryRemovePointerBasedComparison(DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
 		template <typename tf_CKey>
-		bool f_Remove(tf_CKey &&_Key);
+		DMibRemovesEntries bool f_Remove(tf_CKey &&_Key);
 
 		template <typename tf_CKey>
-		CNodeHandle f_Extract(tf_CKey &&_Key);
-		CNodeHandle f_Extract(DMibCastsAwayConst CUserData *_pData);
+		DMibRemovesEntries CNodeHandle f_Extract(tf_CKey &&_Key);
+		DMibRemovesEntries CNodeHandle f_Extract(DMibCastsAwayConst CUserData *_pData);
 
 		template <typename tf_FOnNode>
-		void f_ExtractAll(DMibRunsGivenFunctionInPlace tf_FOnNode &&_fOnNode);
+		DMibRemovesEntries void f_ExtractAll(DMibRunsGivenFunctionInPlace tf_FOnNode &&_fOnNode);
 
-		void f_ExtractAndInsert(TCMap &_Map, DMibCastsAwayConst CUserData *_pData)
+		DMibAddsEntry void f_ExtractAndInsert(DMibRemovesEntries TCMap &_Map, DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types
 		;
 
@@ -407,53 +407,53 @@ namespace NMib::NContainer
 		umint f_GetLen() const;
 		umint f_GetDepth() const;
 
-		CEntries f_Entries() &;
+		DMibGivesEntry CEntries f_Entries() &;
 		CEntriesConst f_Entries() const &;
-		CEntriesDestructive f_Entries() &&;
+		DMibGivesEntry CEntriesDestructive f_Entries() &&;
 
-		CKeys f_Keys() &;
+		DMibGivesEntry CKeys f_Keys() &;
 		CKeysConst f_Keys() const &;
-		CKeysDestructive f_Keys() &&;
+		DMibGivesEntry CKeysDestructive f_Keys() &&;
 
 		CIteratorConst f_GetIterator() const;
-		CIterator f_GetIterator();
+		DMibGivesEntry CIterator f_GetIterator();
 		CIteratorReverseConst f_GetIteratorReverse() const;
-		CIteratorReverse f_GetIteratorReverse();
+		DMibGivesEntry CIteratorReverse f_GetIteratorReverse();
 		CIteratorBidirectionalConst f_GetIteratorBidirectional() const;
-		CIteratorBidirectional f_GetIteratorBidirectional();
+		DMibGivesEntry CIteratorBidirectional f_GetIteratorBidirectional();
 		CIteratorBidirectionalReverseConst f_GetIteratorBidirectionalReverse() const;
-		CIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
+		DMibGivesEntry CIteratorBidirectionalReverse f_GetIteratorBidirectionalReverse();
 
 		template <typename tf_CKey>
-		CIterator f_GetIterator(tf_CKey &&_Key);
+		DMibGivesEntry CIterator f_GetIterator(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorConst f_GetIterator(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		CIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CIterator f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorConst f_GetIterator_SmallestGreaterThanEqual(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		CIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CIterator f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorConst f_GetIterator_LargestLessThanEqual(tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		CIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
+		DMibGivesEntry CIteratorBidirectional f_GetIteratorBidirectional(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorBidirectionalConst f_GetIteratorBidirectional(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		CIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CIteratorBidirectional f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorBidirectionalConst f_GetIteratorBidirectional_SmallestGreaterThanEqual(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		CIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry CIteratorBidirectional f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
 		CIteratorBidirectionalConst f_GetIteratorBidirectional_LargestLessThanEqual(tf_CKey &&_Key) const;
 
 		template <typename tf_CStream>
 		void f_Feed(tf_CStream &_Stream) const;
 		template <typename tf_CStream>
-		void f_Consume(tf_CStream &_Stream);
+		DMibRemovesEntries void f_Consume(tf_CStream &_Stream);
 
 		template <typename tf_CKey, typename tf_CValue, typename tf_CCompare, typename tf_CAllocator>
 		auto operator == (TCMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator> const &_Other) const
@@ -502,16 +502,16 @@ namespace NMib::NContainer
 			)
 		;
 
-		CNodeHandle fp_ExtractNoRebalance(CNodeDestructive *_pParent, CNodeDestructive *_pToRemove);
+		DMibRemovesEntries CNodeHandle fp_ExtractNoRebalance(CNodeDestructive *_pParent, CNodeDestructive *_pToRemove);
 
 		template <typename tf_CSource>
-		inline_always void fp_CopyAll(tf_CSource &&_Other);
+		DMibRemovesEntries inline_always void fp_CopyAll(tf_CSource &&_Other);
 		template <typename tf_CSource>
-		inline_always void fp_MoveAll(tf_CSource &&_Other);
+		DMibRemovesEntries inline_always void fp_MoveAll(tf_CSource &&_Other);
 		template <typename tf_CSource>
-		inline_always void fp_CopyAddAll(tf_CSource &&_Other);
+		DMibAddsEntry inline_always void fp_CopyAddAll(tf_CSource &&_Other);
 		template <typename tf_CSource>
-		inline_always void fp_MoveAddAll(tf_CSource &&_Other);
+		DMibAddsEntry inline_always void fp_MoveAddAll(tf_CSource &&_Other);
 
 		static constexpr bool mcp_bIsReference = NTraits::cIsReference<t_CValue>;
 

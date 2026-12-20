@@ -9,7 +9,7 @@
 namespace NMib::NContainer
 {
 	template <typename t_CKey, typename t_CCompare = NMib::CSort_Default, typename t_CAllocator = NMib::NMemory::CAllocator_Heap>
-	struct TCSet : public TCMap<t_CKey, CMapSet, t_CCompare, t_CAllocator>
+	struct DMibEntryContainer(t_CKey) TCSet : public TCMap<t_CKey, CMapSet, t_CCompare, t_CAllocator>
 	{
 		using CMap = TCMap<t_CKey, CMapSet, t_CCompare, t_CAllocator>;
 
@@ -47,11 +47,11 @@ namespace NMib::NContainer
 		TCSet &operator = (tf_COther &&_Other);
 
 		template <typename tf_CKey>
-		auto operator [] (tf_CKey &&_Key) -> typename CMap::CUserData &;
+		DMibAddsEntry auto operator [] (tf_CKey &&_Key) -> typename CMap::CUserData &;
 
 #ifdef DCompiler_MSVC_Workaround
 		template <typename tf_CContainer>
-		TCSet &f_AddContainer(tf_CContainer &&_Container)
+		DMibAddsEntry TCSet &f_AddContainer(tf_CContainer &&_Container)
 			requires (!NTraits::cIsVoid<decltype(begin(fg_GetType<tf_CContainer &&>()))>)
 		{
 			for (auto &Value : _Container)
@@ -69,7 +69,7 @@ namespace NMib::NContainer
 		}
 #else
 		template <typename tf_CContainer>
-		TCSet &f_AddContainer(tf_CContainer &&_Container)
+		DMibAddsEntry TCSet &f_AddContainer(tf_CContainer &&_Container)
 			requires (!NTraits::cIsVoid<decltype(begin(fg_GetType<tf_CContainer &&>()))>)
 		;
 		template <typename tf_CContainer>
@@ -79,41 +79,41 @@ namespace NMib::NContainer
 #endif
 
 		template <typename tf_CThis>
-		TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
+		DMibAddsEntry TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
+		DMibAddsEntry TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		TCSet operator | (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntries TCSet operator | (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet operator | (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntries TCSet operator | (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		TCSet f_And(this tf_CThis &&_This, TCSet const &_Right);
+		DMibRemovesEntries TCSet f_And(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet f_And(this tf_CThis &&_This, TCSet &&_Right);
+		DMibRemovesEntries TCSet f_And(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		TCSet operator & (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntries TCSet operator & (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet operator & (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntries TCSet operator & (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		TCSet f_Xor(this tf_CThis &&_This, TCSet const &_Right);
+		DMibRemovesEntries TCSet f_Xor(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet f_Xor(this tf_CThis &&_This, TCSet &&_Right);
+		DMibRemovesEntries TCSet f_Xor(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		TCSet operator ^ (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntries TCSet operator ^ (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet operator ^ (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntries TCSet operator ^ (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		TCSet f_Difference(this tf_CThis &&_This, TCSet const &_Right);
+		DMibRemovesEntries TCSet f_Difference(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		TCSet operator - (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntries TCSet operator - (this tf_CThis &&_This, TCSet const &_Right);
 
-		CIteratorDestructive f_GetIteratorDestructive() &&;
-		CIteratorReverseDestructive f_GetIteratorReverseDestructive() &&;
-		CIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive() &&;
-		CIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive() &&;
+		DMibGivesEntry CIteratorDestructive f_GetIteratorDestructive() &&;
+		DMibGivesEntry CIteratorReverseDestructive f_GetIteratorReverseDestructive() &&;
+		DMibGivesEntry CIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive() &&;
+		DMibGivesEntry CIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive() &&;
 
 		template <typename tf_CFormatInto, typename tf_CFormatOptions>
 		void f_Format(tf_CFormatInto &o_FormatInto, tf_CFormatOptions const &_Options) const;

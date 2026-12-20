@@ -87,7 +87,7 @@ namespace NMib::NContainer
 	};
 
 	template <typename t_CData, typename t_CAllocator>
-	struct TCLinkedList
+	struct DMibEntryContainer(t_CData) TCLinkedList
 	{
 	private:
 		// Declared before the public section, which uses them.
@@ -117,18 +117,18 @@ namespace NMib::NContainer
 		{
 			CIterator();
 			CIterator(TCLinkedList &_Map);
-			CIterator f_GetIterator() const;
+			DMibGivesEntry CIterator f_GetIterator() const;
 			CIterator &operator = (TCLinkedList &_Map);
 			inline_medium umint f_GetLen() const;
-			inline_medium void f_Next();
-			inline_medium void f_Prev();
-			void f_Remove();
-			CNodeHandle f_ExtractNode();
+			DMibKeepsEntries inline_medium void f_Next();
+			DMibKeepsEntries inline_medium void f_Prev();
+			DMibRemovesEntries void f_Remove();
+			DMibRemovesEntries CNodeHandle f_ExtractNode();
 			inline_small t_CData *f_GetCurrent() const;
 			inline_small operator t_CData * () const;
 			inline_small t_CData *operator -> () const;
-			inline_small void operator ++ ();
-			inline_small void operator -- ();
+			DMibKeepsEntries inline_small void operator ++ ();
+			DMibKeepsEntries inline_small void operator -- ();
 
 		private:
 			friend struct TCLinkedList;
@@ -141,16 +141,16 @@ namespace NMib::NContainer
 		{
 			CIteratorConst() = default;
 			CIteratorConst(TCLinkedList const &_Map);
-			CIteratorConst f_GetIterator() const;
+			DMibGivesEntry CIteratorConst f_GetIterator() const;
 			CIteratorConst &operator = (TCLinkedList const &_Map);
 			inline_medium umint f_GetLen() const;
-			inline_medium void f_Next();
-			inline_medium void f_Prev();
+			DMibKeepsEntries inline_medium void f_Next();
+			DMibKeepsEntries inline_medium void f_Prev();
 			inline_small t_CData const *f_GetCurrent() const;
 			inline_small operator t_CData const * () const;
 			inline_small t_CData const *operator -> () const;
-			inline_small void operator ++ ();
-			inline_small void operator -- ();
+			DMibKeepsEntries inline_small void operator ++ ();
+			DMibKeepsEntries inline_small void operator -- ();
 
 		private:
 			friend struct TCLinkedList;
@@ -168,121 +168,121 @@ namespace NMib::NContainer
 		TCLinkedList(TCLinkedList const &_Other);
 		~TCLinkedList();
 
-		void f_Clear();
+		DMibRemovesEntries void f_Clear();
 		TCLinkedList &operator = (TCLinkedList const &_Other);
 		TCLinkedList &operator = (TCLinkedList &&_Other);
-		TCLinkedList &operator += (TCLinkedList const &_Other);
-		DMibReturnsPart() TCLinkedList &f_Insert(TCLinkedList const &_Other);
+		DMibAddsEntry TCLinkedList &operator += (TCLinkedList const &_Other);
+		DMibAddsEntry DMibReturnsPart() TCLinkedList &f_Insert(TCLinkedList const &_Other);
 
 		template <typename tf_FCompare>
-		void f_Sort(tf_FCompare &&_fCompare);
-		void f_Sort();
+		DMibKeepsEntries void f_Sort(tf_FCompare &&_fCompare);
+		DMibKeepsEntries void f_Sort();
 
 		CIteratorConst f_GetIterator() const;
-		CIterator f_GetIterator();
+		DMibGivesEntry CIterator f_GetIterator();
 		CIteratorConst f_GetIteratorLast() const;
-		CIterator f_GetIteratorLast();
+		DMibGivesEntry CIterator f_GetIteratorLast();
 
-		DMibReturnsPart() t_CData &f_InsertAfter(CIterator const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, CIterator const &_InsertAfter);
-		t_CData &f_InsertAfter(t_CData &&_ToInsert, CIterator const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, CIterator const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData *_pToInsert, CIterator const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, CIterator const &_InsertAfter);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, CIterator const &_InsertAfter);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, t_CData const &_InsertAfter);
-		t_CData &f_InsertAfter(t_CData &&_ToInsert, t_CData const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, t_CData const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData *_pToInsert, t_CData const &_InsertAfter);
-		DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, t_CData const &_InsertAfter);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertAfter);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_InsertBefore(CIterator const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, CIterator const &_InsertBefore);
-		t_CData &f_InsertBefore(t_CData &&_ToInsert, CIterator const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, CIterator const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData *_pToInsert, CIterator const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, CIterator const &_InsertBefore);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, CIterator const &_InsertBefore);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, t_CData const &_InsertBefore);
-		t_CData &f_InsertBefore(t_CData &&_ToInsert, t_CData const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, t_CData const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData *_pToInsert, t_CData const &_InsertBefore);
-		DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, t_CData const &_InsertBefore);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert, t_CData const &_InsertBefore);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_Insert(t_CData &_ToInsert);
-		t_CData &f_Insert(t_CData &&_ToInsert);
-		DMibReturnsPart() t_CData &f_Insert(t_CData const &_ToInsert);
-		DMibReturnsPart() t_CData &f_Insert();
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData &_ToInsert);
+		DMibAddsEntry t_CData &f_Insert(t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData const &_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert();
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		t_CData &f_Push(t_CData &_ToInsert);
-		t_CData &f_Push(t_CData &&_ToInsert);
-		t_CData &f_Push(t_CData const &_ToInsert);
+		DMibAddsEntry t_CData &f_Push(t_CData &_ToInsert);
+		DMibAddsEntry t_CData &f_Push(t_CData &&_ToInsert);
+		DMibAddsEntry t_CData &f_Push(t_CData const &_ToInsert);
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		t_CData &f_Push(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
+		DMibAddsEntry t_CData &f_Push(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_InsertFirst(t_CData &_ToInsert);
-		t_CData &f_InsertFirst(t_CData &&_ToInsert);
-		DMibReturnsPart() t_CData &f_InsertFirst(t_CData const &_ToInsert);
-		DMibReturnsPart() t_CData &f_InsertFirst();
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(t_CData &_ToInsert);
+		DMibAddsEntry t_CData &f_InsertFirst(t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(t_CData const &_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst();
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertFirst(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		DMibReturnsPart() t_CData &f_InsertLast(t_CData &_ToInsert);
-		t_CData &f_InsertLast(t_CData &&_ToInsert);
-		DMibReturnsPart() t_CData &f_InsertLast(t_CData const &_ToInsert);
-		DMibReturnsPart() t_CData &f_InsertLast();
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(t_CData &_ToInsert);
+		DMibAddsEntry t_CData &f_InsertLast(t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(t_CData const &_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast();
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibReturnsPart() t_CData &f_InsertLast(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(TCConstruct<tf_CType, tfp_CParams...> &&_ToInsert);
 
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
-		void f_Remove(t_CData &_Member); // _Member must be a reference to a value currently IN the list!
-		t_CData f_PopFirst();
-		t_CData f_PopLast();
-		t_CData f_Pop();
+		DMibRemovesEntries void f_Remove(DMibUnlinksEntry t_CData &_Member); // _Member must be a reference to a value currently IN the list!
+		DMibRemovesEntries t_CData f_PopFirst();
+		DMibRemovesEntries t_CData f_PopLast();
+		DMibRemovesEntries t_CData f_Pop();
 
-		CNodeHandle f_Extract(t_CData &_Member);
-		t_CData &f_Insert(CNodeHandle &&_Handle);
-		t_CData &f_InsertAfter(CNodeHandle &&_Handle, CIterator const &_InsertAfter);
-		t_CData &f_InsertFirst(CNodeHandle &&_Handle);
+		DMibRemovesEntries CNodeHandle f_Extract(DMibUnlinksEntry t_CData &_Member);
+		DMibAddsEntry t_CData &f_Insert(CNodeHandle &&_Handle);
+		DMibAddsEntry t_CData &f_InsertAfter(CNodeHandle &&_Handle, CIterator const &_InsertAfter);
+		DMibAddsEntry t_CData &f_InsertFirst(CNodeHandle &&_Handle);
 
-		DMibReturnsPart() t_CData &f_GetFirst();
+		DMibGivesEntry DMibReturnsPart() t_CData &f_GetFirst();
 		DMibReturnsPart() t_CData const &f_GetFirst() const;
-		DMibReturnsPart() t_CData &f_GetLast();
+		DMibGivesEntry DMibReturnsPart() t_CData &f_GetLast();
 		DMibReturnsPart() t_CData const &f_GetLast() const;
 
 		bool f_IsEmpty() const;
@@ -315,19 +315,19 @@ namespace NMib::NContainer
 		};
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		CMember *fp_Create(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams)
+		DMibAddsEntry CMember *fp_Create(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams)
 			requires (NTraits::cIsSame<tf_CType, t_CData> || NTraits::cIsVoid<tf_CType>) // Cannot override creation type
 		;
 
-		CMember *fp_Create(t_CData &_ToInsert);
-		CMember *fp_Create(t_CData &&_ToInsert);
-		CMember *fp_Create(t_CData const &_ToInsert);
-		CMember *fp_Create();
+		DMibAddsEntry CMember *fp_Create(t_CData &_ToInsert);
+		DMibAddsEntry CMember *fp_Create(t_CData &&_ToInsert);
+		DMibAddsEntry CMember *fp_Create(t_CData const &_ToInsert);
+		DMibAddsEntry CMember *fp_Create();
 
-		DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() t_CData &_Data);
-		DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() DMibCastsAwayConst t_CData const &_Data);
+		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() t_CData &_Data);
+		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() DMibCastsAwayConst t_CData const &_Data);
 
-		void fp_CopyFrom(TCLinkedList const &_Container);
+		DMibRemovesEntries void fp_CopyFrom(TCLinkedList const &_Container);
 
 		CLocalData mp_Data;
 	};

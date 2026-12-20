@@ -6,7 +6,7 @@
 namespace NMib::NContainer
 {
 	template <typename t_CIteratorData>
-	struct TCVectorIterator
+	struct DMibEntryIterator TCVectorIterator
 	{
 		TCVectorIterator();
 		TCVectorIterator(DMibKeepsArgument t_CIteratorData *_pBegin, DMibKeepsArgument t_CIteratorData *_pEnd);
@@ -16,11 +16,11 @@ namespace NMib::NContainer
 		inline_small bool operator == (TCVectorIterator const &_iOther) const noexcept;
 		inline_small operator t_CIteratorData * () const;
 		inline_small t_CIteratorData *operator -> () const;
-		inline_small TCVectorIterator &operator ++ ();
-		inline_small TCVectorIterator &operator += (smint _Offset);
+		DMibKeepsEntries inline_small TCVectorIterator &operator ++ ();
+		DMibKeepsEntries inline_small TCVectorIterator &operator += (smint _Offset);
 
 		inline_small umint f_GetLen() const;
-		inline_small TCVectorIterator f_GetIterator() const;
+		DMibGivesEntry inline_small TCVectorIterator f_GetIterator() const;
 
 	private:
 		inline_small t_CIteratorData *fp_GetCurrent() const;
