@@ -26,8 +26,8 @@ namespace NMib::NContainer
 		template <typename tf_CStream>
 		void f_Consume(tf_CStream &_Stream);
 
-		inline_small t_CKey const &f_Key() const &;
-		inline_small t_CKey const &f_Value() const &;
+		DMibReturnsPart() inline_small t_CKey const &f_Key() const &;
+		DMibReturnsPart() inline_small t_CKey const &f_Value() const &;
 
 		template <umint tf_iValue>
 		constexpr decltype(auto) get() const & noexcept;
@@ -97,9 +97,9 @@ namespace NMib::NContainer
 		using CBase::f_Feed;
 		using CBase::f_Consume;
 
-		constexpr inline_small t_CKey &f_Key() & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CKey &f_Key() & noexcept;
 		constexpr inline_small t_CKey &&f_Key() && noexcept;
-		constexpr inline_small t_CKey &f_Value() & noexcept;
+		DMibReturnsPart() constexpr inline_small t_CKey &f_Value() & noexcept;
 		constexpr inline_small t_CKey &&f_Value() && noexcept;
 	};
 }
