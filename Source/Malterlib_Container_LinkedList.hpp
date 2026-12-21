@@ -525,7 +525,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCLinkedList<t_CData, t_CAllocator>::f_Sort(tf_FCompare &&_fCompare)
+	void TCLinkedList<t_CData, t_CAllocator>::f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		mp_Data.m_List.f_Sort
 			(

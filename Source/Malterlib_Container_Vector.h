@@ -303,17 +303,17 @@ namespace NMib::NContainer
 		DMibRemovesEntries void f_DeleteAllDeleter();
 
 		template <typename tf_FCompare>
-		DMibRemovesEntries void f_Sort(tf_FCompare &&_fCompare);
+		DMibRemovesEntries void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		DMibRemovesEntries void f_Sort();
 		template <typename tf_FCompare>
-		bool f_IsSorted(tf_FCompare &&_fCompare) const;
+		bool f_IsSorted(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 		bool f_IsAdjacentUnique() const;
 		template <typename tf_FCompare>
-		bool f_IsSortedNoDuplicates(tf_FCompare &&_fCompare) const;
+		bool f_IsSortedNoDuplicates(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 		bool f_IsSortedNoDuplicates() const;
 
 		template <typename tf_FCompare>
-		DMibRemovesEntries void f_UniqueIfSorted(tf_FCompare &&_fCompare);
+		DMibRemovesEntries void f_UniqueIfSorted(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		DMibRemovesEntries void f_UniqueIfSorted();
 
 		template <typename tf_CType>
@@ -321,15 +321,15 @@ namespace NMib::NContainer
 		template <typename tf_FUnaryPredicate>
 		aint f_ContainsIf(DMibRunsGivenFunctionInPlace tf_FUnaryPredicate &&_fPredicate) const;
 		template <typename tf_FCompare, typename tf_CFind>
-		aint f_BinarySearch(tf_FCompare &&_fCompare, tf_CFind const &_ToFind, aint _nMax = -1) const;
+		aint f_BinarySearch(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CFind const &_ToFind, aint _nMax = -1) const;
 		template <typename tf_CFind>
 		aint f_BinarySearch(tf_CFind const &_ToFind) const;
 		template <typename tf_FCompare, typename tf_CFind>
-		aint f_BinarySearchLowerBound(tf_FCompare &&_fCompare, tf_CFind const &_ToFind) const;
+		aint f_BinarySearchLowerBound(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CFind const &_ToFind) const;
 		template <typename tf_CFind>
 		aint f_BinarySearchLowerBound(tf_CFind const &_ToFind) const;
 		template <typename tf_FCompare, typename tf_CFind>
-		aint f_BinarySearchUpperBound(tf_FCompare &&_fCompare, tf_CFind const &_ToFind) const;
+		aint f_BinarySearchUpperBound(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CFind const &_ToFind) const;
 		template <typename tf_CFind>
 		aint f_BinarySearchUpperBound(tf_CFind const &_ToFind) const;
 
@@ -421,11 +421,11 @@ namespace NMib::NContainer
 		static inline_small bool fsp_CanGrow(umint _NeededSize, CVectorData const *_pExtraData);
 
 		template <typename tf_FCompare>
-		DMibRemovesEntries void fp_InsertSort(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare);
+		DMibRemovesEntries void fp_InsertSort(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		DMibRemovesEntries aint fp_Partition(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare);
+		DMibRemovesEntries aint fp_Partition(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		DMibRemovesEntries void fp_QuickSort(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare);
+		DMibRemovesEntries void fp_QuickSort(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		DMibRemovesEntries DMibReturnsPart() t_CData *fp_MakeRoomBegin(umint _Len);
 		DMibRemovesEntries void fp_MakeRoomBeginUndo(umint _Len);

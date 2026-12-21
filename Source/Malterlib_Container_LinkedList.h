@@ -175,7 +175,7 @@ namespace NMib::NContainer
 		DMibAddsEntry DMibReturnsPart() TCLinkedList &f_Insert(TCLinkedList const &_Other);
 
 		template <typename tf_FCompare>
-		DMibKeepsEntries void f_Sort(tf_FCompare &&_fCompare);
+		DMibKeepsEntries void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		DMibKeepsEntries void f_Sort();
 
 		CIteratorConst f_GetIterator() const;

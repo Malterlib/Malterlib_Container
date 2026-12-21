@@ -7,7 +7,7 @@ namespace NMib::NContainer
 {
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	void TCVector<t_CData, t_CAllocator, t_COptions>::f_Sort(tf_FCompare &&_fCompare)
+	void TCVector<t_CData, t_CAllocator, t_COptions>::f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		fp_QuickSort(f_GetArray(), 0, f_GetLen() - 1, _fCompare);
 	}
@@ -20,7 +20,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_IsSorted(tf_FCompare &&_fCompare) const
+	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_IsSorted(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const
 	{
 		aint Length = f_GetLen();
 		if (Length < 2)
@@ -44,7 +44,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_IsSortedNoDuplicates(tf_FCompare &&_fCompare) const
+	bool TCVector<t_CData, t_CAllocator, t_COptions>::f_IsSortedNoDuplicates(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const
 	{
 		aint Length = f_GetLen();
 		if (Length < 2)
@@ -69,7 +69,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	void TCVector<t_CData, t_CAllocator, t_COptions>::f_UniqueIfSorted(tf_FCompare &&_fCompare)
+	void TCVector<t_CData, t_CAllocator, t_COptions>::f_UniqueIfSorted(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		if (f_GetLen() <= 1)
 			return;
@@ -98,7 +98,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	void TCVector<t_CData, t_CAllocator, t_COptions>::fp_InsertSort(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare)
+	void TCVector<t_CData, t_CAllocator, t_COptions>::fp_InsertSort(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		t_CData Temp;
 		aint iUnsorted, iSorted;
@@ -116,7 +116,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	aint TCVector<t_CData, t_CAllocator, t_COptions>::fp_Partition(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare)
+	aint TCVector<t_CData, t_CAllocator, t_COptions>::fp_Partition(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		t_CData Temp, Pivot;
 		aint iLeft, iRight, iPivot;
@@ -151,7 +151,7 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	template <typename tf_FCompare>
-	void TCVector<t_CData, t_CAllocator, t_COptions>::fp_QuickSort(t_CData *_pArray, aint _Low, aint _High, tf_FCompare &&_fCompare)
+	void TCVector<t_CData, t_CAllocator, t_COptions>::fp_QuickSort(t_CData *_pArray, aint _Low, aint _High, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		aint iPivot;
 
