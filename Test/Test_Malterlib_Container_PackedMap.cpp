@@ -353,7 +353,7 @@ namespace
 
 		static void fs_CheckAlloc();
 
-		DMibNamedAsMemberFunction only_parameters_aliased malloc_like static auto f_AllocAligned
+		DMibFreshStorage DMibNamedAsMemberFunction only_parameters_aliased malloc_like static auto f_AllocAligned
 			(
 				umint _Size
 				, umint _Alignment
@@ -363,7 +363,7 @@ namespace
 			-> void *
 		;
 
-		DMibNamedAsMemberFunction only_parameters_aliased malloc_like static auto f_AllocAlignedWithSize
+		DMibFreshStorage DMibNamedAsMemberFunction only_parameters_aliased malloc_like static auto f_AllocAlignedWithSize
 			(
 				umint &_Size
 				, umint _Alignment
@@ -373,7 +373,7 @@ namespace
 			-> void *
 		;
 
-		DMibNamedAsMemberFunction only_parameters_aliased malloc_like static void *f_Alloc
+		DMibFreshStorage DMibNamedAsMemberFunction only_parameters_aliased malloc_like static void *f_Alloc
 			(
 				umint _Size
 				, EAllocationFlag _AllocFlags = EAllocationFlag_None
@@ -381,7 +381,7 @@ namespace
 			)
 		;
 
-		DMibNamedAsMemberFunction only_parameters_aliased malloc_like static void *f_AllocWithSize
+		DMibFreshStorage DMibNamedAsMemberFunction only_parameters_aliased malloc_like static void *f_AllocWithSize
 			(
 				umint &_Size
 				, EAllocationFlag _AllocFlags = EAllocationFlag_None

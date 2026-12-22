@@ -140,7 +140,7 @@ namespace NMib::NContainer
 		struct CIteratorConst
 		{
 			CIteratorConst() = default;
-			CIteratorConst(TCLinkedList const &_Map);
+			CIteratorConst(DMibKeepsArgument TCLinkedList const &_Map);
 			DMibGivesEntry CIteratorConst f_GetIterator() const;
 			CIteratorConst &operator = (TCLinkedList const &_Map);
 			inline_medium umint f_GetLen() const;
