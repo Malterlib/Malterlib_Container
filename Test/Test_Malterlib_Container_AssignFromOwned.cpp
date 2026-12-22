@@ -72,6 +72,59 @@ namespace
 			DMibAssertFalse(Elements.f_IsEmpty());
 			DMibExpect(Elements.f_GetFirst().m_Value, ==, CElement(2).m_Value);
 		};
+
+		DMibTestSuite("RegistryMove")
+		{
+			CRegistry Registry;
+			Registry.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+
+			Registry = fg_Move(*Registry.f_GetChild("Child"));
+
+			DMibExpect(Registry.f_GetValue("Key", ""), ==, "Value");
+		};
+
+		DMibTestSuite("RegistryCopy")
+		{
+			CRegistry Registry;
+			Registry.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+
+			Registry = *Registry.f_GetChild("Child");
+
+			DMibExpect(Registry.f_GetValue("Key", ""), ==, "Value");
+		};
+
+		DMibTestSuite("RegistrySetContents")
+		{
+			CRegistry Copied;
+			Copied.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+			Copied.f_SetContents(*Copied.f_GetChild("Child"));
+			DMibExpect(Copied.f_GetValue("Key", ""), ==, "Value");
+
+			CRegistry Moved;
+			Moved.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+			Moved.f_SetContents(fg_Move(*Moved.f_GetChild("Child")));
+			DMibExpect(Moved.f_GetValue("Key", ""), ==, "Value");
+		};
+
+		DMibTestSuite("RegistryToItself")
+		{
+			CRegistry Registry;
+			Registry.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+
+			auto &Alias = Registry;
+
+			{
+				DMibTestPath("Copy");
+				Registry = Alias;
+				DMibExpect(Registry.f_GetValue("Child/Key", ""), ==, "Value");
+			}
+
+			{
+				DMibTestPath("Move");
+				Registry = fg_Move(Alias);
+				DMibExpect(Registry.f_GetValue("Child/Key", ""), ==, "Value");
+			}
+		};
 	}
 
 	DMibTestRegister(CContainerAssignFromOwned_Tests, Malterlib::Container);

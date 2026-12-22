@@ -28,6 +28,16 @@ namespace NMib::NContainer
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::operator = (TCRegistry const &_Source) -> TCRegistry &
 	{
+		if (this == &_Source)
+			return *this;
+
+		// The children this registry lets go of can own the source
+		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
+		{
+			if (pParent == this)
+				return *this = TCRegistry(_Source);
+		}
+
 		if (mp_pParent && mp_ChildLink.f_IsInTree())
 			mp_pParent->mp_Children.f_Remove(this);
 		mp_Key.f_Copy(_Source.mp_Key);
@@ -99,6 +109,16 @@ namespace NMib::NContainer
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_SetContents(TCRegistry const &_Source) -> TCRegistry &
 	{
+		if (this == &_Source)
+			return *this;
+
+		// The children this registry lets go of can own the source
+		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
+		{
+			if (pParent == this)
+				return f_SetContents(TCRegistry(_Source));
+		}
+
 		mp_Data = _Source.mp_Data;
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
 
