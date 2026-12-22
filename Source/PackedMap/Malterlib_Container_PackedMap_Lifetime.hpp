@@ -520,7 +520,8 @@ namespace NMib::NContainer
 		if (this == &_Other)
 			return *this;
 
-		f_Clear();
+		// The elements this container lets go of can own the source, so they end last
+		TCPackedMap Old(fg_Move(*this));
 
 		mp_Stats = fg_Move(_Other.mp_Stats);
 		mp_Allocator = fg_Move(_Other.mp_Allocator);

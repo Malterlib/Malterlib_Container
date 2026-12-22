@@ -106,12 +106,12 @@ namespace NMib::NContainer
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
 	auto TCVector<t_CData, t_CAllocator, t_COptions>::operator = (TCVector &&_Source) -> TCVector &
 	{
-		f_Clear();
-
+		// The elements this container lets go of can own the source
 		if constexpr (NTraits::cIsEmpty<t_CAllocator>)
 		{
-			mp_StaticData.m_pData = _Source.mp_StaticData.m_pData;
-			_Source.mp_StaticData.m_pData = nullptr;
+			auto *pData = fg_Exchange(_Source.mp_StaticData.m_pData, nullptr);
+			f_Clear();
+			mp_StaticData.m_pData = pData;
 		}
 		else
 		{
@@ -126,11 +126,14 @@ namespace NMib::NContainer
 
 			if (bCanSteal)
 			{
-				mp_StaticData.m_pData = _Source.mp_StaticData.m_pData;
-				_Source.mp_StaticData.m_pData = nullptr;
+				auto *pData = fg_Exchange(_Source.mp_StaticData.m_pData, nullptr);
+				f_Clear();
+				mp_StaticData.m_pData = pData;
 			}
 			else
 			{
+				f_Clear();
+
 				auto Cleanup = g_OnScopeExit / [&]
 					{
 						f_Clear();

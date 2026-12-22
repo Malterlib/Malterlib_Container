@@ -475,7 +475,8 @@ namespace NMib::NContainer
 	{
 		DMibSafeCheck(this != &_Other, "Must not move same object to itself");
 
-		f_Clear();
+		// The elements this container lets go of can own the source, so they end last
+		TCLinkedList Old(fg_Move(*this));
 		mp_Data = fg_Move(_Other.mp_Data);
 
 		return *this;
