@@ -13,6 +13,7 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::TCPackedMap(TCPackedMap &&_Other)
 		noexcept(NTraits::cIsNothrowMoveConstructible<t_CAllocator> && NTraits::cIsNothrowMoveConstructible<t_CCompare>)
+		requires (!t_CAllocator::mc_CanBeStatic)
 		: mp_Stats(fg_Move(_Other.mp_Stats))
 		, mp_Allocator(fg_Move(_Other.mp_Allocator))
 		, mp_Compare(fg_Move(_Other.mp_Compare))
@@ -359,7 +360,8 @@ namespace NMib::NContainer
 		// This because we move the keys from the source, so it will be left in an indeterminate state otherwise
 		auto ClearOther = g_OnScopeExit / [&]
 			{
-				if constexpr (NTraits::cIsSame<t_CAllocator, tf_CAllocator>)
+				// What lies inside a static allocator can only be given back to that allocator
+				if constexpr (NTraits::cIsSame<t_CAllocator, tf_CAllocator> && !t_CAllocator::mc_CanBeStatic)
 					_Other.fp_Clear(false, mp_Allocator);
 				else
 					_Other.f_Clear();
@@ -516,6 +518,7 @@ namespace NMib::NContainer
 	// Move assignment
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	constexpr auto TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::operator = (TCPackedMap &&_Other) -> TCPackedMap &
+		requires (!t_CAllocator::mc_CanBeStatic)
 	{
 		if (this == &_Other)
 			return *this;

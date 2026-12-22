@@ -258,6 +258,7 @@ namespace NMib::NContainer
 
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
 	auto TCMap<t_CKey, t_CValue, t_CCompare, t_CAllocator>::operator = (TCMap &&_Other) -> TCMap &
+		requires (!t_CAllocator::mc_CanBeStatic)
 	{
 		// The elements this container lets go of can own the source, so they end last
 		TCMap Old(fg_Move(*this));

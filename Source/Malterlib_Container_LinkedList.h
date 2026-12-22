@@ -163,7 +163,12 @@ namespace NMib::NContainer
 		template <typename ...tfp_CParams>
 		TCLinkedList(CAllocatorConstructTag const &_Allocator, tfp_CParams && ...p_Params);
 
-		TCLinkedList(TCLinkedList &&_Other);
+		TCLinkedList(TCLinkedList &&_Other)
+			requires (!t_CAllocator::mc_CanBeStatic)
+		;
+		TCLinkedList(TCLinkedList &&_Other)
+			requires (!!t_CAllocator::mc_CanBeStatic)
+		;
 		TCLinkedList(std::initializer_list<t_CData> const &_Values);
 		TCLinkedList(TCLinkedList const &_Other);
 		~TCLinkedList();

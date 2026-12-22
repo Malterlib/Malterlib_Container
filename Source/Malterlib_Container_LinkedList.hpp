@@ -475,9 +475,21 @@ namespace NMib::NContainer
 	{
 		DMibSafeCheck(this != &_Other, "Must not move same object to itself");
 
-		// The elements this container lets go of can own the source, so they end last
-		TCLinkedList Old(fg_Move(*this));
-		mp_Data = fg_Move(_Other.mp_Data);
+		if constexpr (t_CAllocator::mc_CanBeStatic)
+		{
+			f_Clear();
+
+			for (auto &Data : _Other)
+				f_Insert(fg_Move(Data));
+
+			_Other.f_Clear();
+		}
+		else
+		{
+			// The elements this container lets go of can own the source, so they end last
+			TCLinkedList Old(fg_Move(*this));
+			mp_Data = fg_Move(_Other.mp_Data);
+		}
 
 		return *this;
 	}
@@ -491,8 +503,20 @@ namespace NMib::NContainer
 
 	template <typename t_CData, typename t_CAllocator>
 	TCLinkedList<t_CData, t_CAllocator>::TCLinkedList(TCLinkedList &&_Other)
+		requires (!t_CAllocator::mc_CanBeStatic)
 		: mp_Data(fg_Move(_Other.mp_Data))
 	{
+	}
+
+	template <typename t_CData, typename t_CAllocator>
+	TCLinkedList<t_CData, t_CAllocator>::TCLinkedList(TCLinkedList &&_Other)
+		requires (!!t_CAllocator::mc_CanBeStatic)
+	{
+		// The member inside the allocator of the source can't be taken over
+		for (auto &Data : _Other)
+			f_Insert(fg_Move(Data));
+
+		_Other.f_Clear();
 	}
 
 	template <typename t_CData, typename t_CAllocator>

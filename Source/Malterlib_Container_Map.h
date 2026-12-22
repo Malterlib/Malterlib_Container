@@ -240,7 +240,9 @@ namespace NMib::NContainer
 		constexpr ~TCMap();
 		constexpr TCMap() noexcept;
 
-		TCMap(TCMap &&_Other) = default;
+		// An allocator that can be static keeps an element inside itself, which can't be taken over: the converting forms move the elements
+		TCMap(TCMap &&_Other)
+			requires (!t_CAllocator::mc_CanBeStatic) = default;
 		TCMap(TCMap const &_Other);
 		TCMap(std::initializer_list<NStorage::TCTuple<t_CKey, t_CValue>> const &_Values);
 
@@ -274,7 +276,9 @@ namespace NMib::NContainer
 		TCMap &operator = (TCMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator> &_Other);
 		template <typename tf_CKey, typename tf_CValue, typename tf_CCompare, typename tf_CAllocator>
 		TCMap &operator = (TCMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator> &&_Other);
-		TCMap &operator = (TCMap &&_Other);
+		TCMap &operator = (TCMap &&_Other)
+			requires (!t_CAllocator::mc_CanBeStatic)
+		;
 
 		DMibRemovesEntries void f_Clear();
 

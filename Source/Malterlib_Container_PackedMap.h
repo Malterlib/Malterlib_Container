@@ -186,7 +186,10 @@ namespace NMib::NContainer
 		};
 
 		constexpr TCPackedMap() noexcept;
-		constexpr TCPackedMap(TCPackedMap &&_Other) noexcept(NTraits::cIsNothrowMoveConstructible<t_CAllocator> && NTraits::cIsNothrowMoveConstructible<t_CCompare>);
+		// An allocator that can be static keeps an element inside itself, which can't be taken over: the converting forms move the elements
+		constexpr TCPackedMap(TCPackedMap &&_Other) noexcept(NTraits::cIsNothrowMoveConstructible<t_CAllocator> && NTraits::cIsNothrowMoveConstructible<t_CCompare>)
+			requires (!t_CAllocator::mc_CanBeStatic)
+		;
 		constexpr TCPackedMap(TCPackedMap const &_Other);
 		constexpr ~TCPackedMap();
 
@@ -213,7 +216,9 @@ namespace NMib::NContainer
 		constexpr TCPackedMap(TCPackedMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator, tf_Options> &&_Other);
 
 		constexpr TCPackedMap &operator = (TCPackedMap const &_Other);
-		constexpr TCPackedMap &operator = (TCPackedMap &&_Other);
+		constexpr TCPackedMap &operator = (TCPackedMap &&_Other)
+			requires (!t_CAllocator::mc_CanBeStatic)
+		;
 
 		template <typename tf_CKey, typename tf_CValue, typename tf_CCompare, typename tf_CAllocator, CPackedMapOptions tf_Options>
 		constexpr TCPackedMap &operator = (TCPackedMap<tf_CKey, tf_CValue, tf_CCompare, tf_CAllocator, tf_Options> const &_Other);
