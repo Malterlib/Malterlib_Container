@@ -385,6 +385,11 @@ namespace NMib::NContainer
 	private:
 		TCRegistry(TCRegistry *_pParent);
 
+		bool fp_IsBelow(TCRegistry const &_Registry) const;
+		bool fp_SharesRoot(TCRegistry const &_Other) const;
+		void fp_CopyChildren(TCRegistry const &_Source);
+		void fp_CopyUnrelated(TCRegistry const &_Source);
+
 		template <typename tf_CKey, typename tf_CData, ERegistryFlag tf_Flags, typename tf_CStr>
 		void fp_Copy(TCRegistry<tf_CKey, tf_CData, tf_Flags, tf_CStr> const &_Source);
 		bool fp_DebugIsValid() const;

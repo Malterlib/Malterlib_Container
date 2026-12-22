@@ -13,31 +13,52 @@ namespace NMib::NContainer
 	{
 		mp_Key.f_Copy(_Source.mp_Key);
 		mp_Data = _Source.mp_Data;
-		auto Iter = _Source.mp_Children.f_GetIterator();
-
-		while (Iter)
-		{
-			TCRegistry *pChild;
-			pChild = fg_ConstructObject<TCRegistry>(NMemory::CDefaultAllocator(), this);
-			*pChild = *Iter;
-			++Iter;
-		}
+		fp_CopyChildren(_Source);
 	}
 
 	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
-	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::operator = (TCRegistry const &_Source) -> TCRegistry &
+	bool TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_IsBelow(TCRegistry const &_Registry) const
 	{
-		if (this == &_Source)
-			return *this;
-
-		// The children this registry lets go of can own the source
-		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
+		for (auto *pParent = mp_pParent; pParent; pParent = pParent->mp_pParent)
 		{
-			if (pParent == this)
-				return *this = TCRegistry(_Source);
+			if (pParent == &_Registry)
+				return true;
 		}
 
+		return false;
+	}
+
+	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
+		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
+	bool TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_SharesRoot(TCRegistry const &_Other) const
+	{
+		auto *pRoot = this;
+		while (pRoot->mp_pParent)
+			pRoot = pRoot->mp_pParent;
+
+		return pRoot == &_Other || _Other.fp_IsBelow(*pRoot);
+	}
+
+	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
+		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_CopyChildren(TCRegistry const &_Source)
+	{
+		auto Iter = _Source.mp_Children.f_GetIterator();
+		while (Iter)
+		{
+			TCRegistry *pChild;
+			pChild = fg_ConstructObject<TCRegistry>(NMemory::CDefaultAllocator(), this);
+			pChild->fp_CopyUnrelated(*Iter);
+			++Iter;
+		}
+	}
+
+	// The source is in another registry, so nothing that ends here owns it
+	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
+		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
+	void TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::fp_CopyUnrelated(TCRegistry const &_Source)
+	{
 		if (mp_pParent && mp_ChildLink.f_IsInTree())
 			mp_pParent->mp_Children.f_Remove(this);
 		mp_Key.f_Copy(_Source.mp_Key);
@@ -52,14 +73,21 @@ namespace NMib::NContainer
 		mp_Data = _Source.mp_Data;
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
 
-		auto Iter = _Source.mp_Children.f_GetIterator();
-		while (Iter)
-		{
-			TCRegistry *pChild;
-			pChild = fg_ConstructObject<TCRegistry>(NMemory::CDefaultAllocator(), this);
-			*pChild = *Iter;
-			++Iter;
-		}
+		fp_CopyChildren(_Source);
+	}
+
+	template <typename t_CKey, typename t_CData, ERegistryFlag t_Flags, typename t_CStr>
+		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
+	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::operator = (TCRegistry const &_Source) -> TCRegistry &
+	{
+		if (this == &_Source)
+			return *this;
+
+		// What this registry or its parent lets go of can own the source, and the source can own this registry
+		if (fp_SharesRoot(_Source))
+			return *this = TCRegistry(_Source);
+
+		fp_CopyUnrelated(_Source);
 
 		return *this;
 	}
@@ -112,24 +140,13 @@ namespace NMib::NContainer
 		if (this == &_Source)
 			return *this;
 
-		// The children this registry lets go of can own the source
-		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
-		{
-			if (pParent == this)
-				return f_SetContents(TCRegistry(_Source));
-		}
+		// What this registry or its parent lets go of can own the source, and the source can own this registry
+		if (fp_SharesRoot(_Source))
+			return f_SetContents(TCRegistry(_Source));
 
 		mp_Data = _Source.mp_Data;
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
-
-		auto Iter = _Source.mp_Children.f_GetIterator();
-		while (Iter)
-		{
-			TCRegistry *pChild;
-			pChild = fg_ConstructObject<TCRegistry>(NMemory::CDefaultAllocator(), this);
-			*pChild = *Iter;
-			++Iter;
-		}
+		fp_CopyChildren(_Source);
 
 		return *this;
 	}

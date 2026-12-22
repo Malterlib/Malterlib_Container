@@ -1,6 +1,8 @@
 // Copyright © Unbroken AB
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
+#include <Mib/Container/PackedMap>
+
 using namespace NMib;
 using namespace NMib::NContainer;
 using namespace NMib::NStr;
@@ -12,13 +14,12 @@ namespace
 	{
 		CElement() = default;
 		CElement(int _Value);
-		CElement(CElement &&_Other) = default;
-		CElement &operator = (CElement &&_Other) = default;
 
 		CStr m_Value;
 		TCVector<CElement> m_Vector;
 		TCMap<int, CElement> m_Map;
 		TCLinkedList<CElement> m_List;
+		TCPackedMap<int, CElement> m_PackedMap;
 	};
 
 	CElement::CElement(int _Value)
@@ -73,6 +74,18 @@ namespace
 			DMibExpect(Elements.f_GetFirst().m_Value, ==, CElement(2).m_Value);
 		};
 
+		DMibTestSuite("PackedMapMove")
+		{
+			TCPackedMap<int, CElement> Elements;
+			Elements[1] = CElement(1);
+			Elements[1].m_PackedMap[2] = CElement(2);
+
+			Elements = fg_Move(Elements[1].m_PackedMap);
+
+			DMibAssert(Elements.f_GetLen(), ==, 1);
+			DMibExpect(Elements[2].m_Value, ==, CElement(2).m_Value);
+		};
+
 		DMibTestSuite("RegistryMove")
 		{
 			CRegistry Registry;
@@ -104,6 +117,53 @@ namespace
 			Moved.f_ParseStr("Child\n{\n\tKey Value\n}\n");
 			Moved.f_SetContents(fg_Move(*Moved.f_GetChild("Child")));
 			DMibExpect(Moved.f_GetValue("Key", ""), ==, "Value");
+		};
+
+		DMibTestSuite("RegistryFromSibling")
+		{
+			using CUniqueRegistry = TCRegistry<CStr, CStr, ERegistryFlag_None>;
+
+			auto fMake = []
+				{
+					CUniqueRegistry Registry;
+					Registry.f_ParseStr("A\n{\n\tKey ValueA\n}\nB\n{\n\tKey ValueB\n}\n");
+					return Registry;
+				}
+			;
+
+			{
+				DMibTestPath("Copy");
+				CUniqueRegistry Registry = fMake();
+				*Registry.f_GetChild("A") = *Registry.f_GetChild("B");
+				DMibExpect(Registry.f_GetValue("B/Key", ""), ==, "ValueB");
+				DMibExpect(Registry.f_GetChild("A"), ==, nullptr);
+			}
+
+			{
+				DMibTestPath("Move");
+				CUniqueRegistry Registry = fMake();
+				*Registry.f_GetChild("A") = fg_Move(*Registry.f_GetChild("B"));
+				DMibExpect(Registry.f_GetValue("B/Key", ""), ==, "ValueB");
+				DMibExpect(Registry.f_GetChild("A"), ==, nullptr);
+			}
+		};
+
+		DMibTestSuite("RegistryFromParent")
+		{
+			CRegistry Registry;
+			Registry.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+
+			{
+				DMibTestPath("Copy");
+				Registry.f_GetChild("Child")->f_SetContents(Registry);
+				DMibExpect(Registry.f_GetValue("Child/Child/Key", ""), ==, "Value");
+			}
+
+			{
+				DMibTestPath("Move");
+				Registry.f_GetChild("Child")->f_SetContents(fg_Move(Registry));
+				DMibExpect(Registry.f_GetValue("Child/Child/Child/Key", ""), ==, "Value");
+			}
 		};
 
 		DMibTestSuite("RegistryToItself")

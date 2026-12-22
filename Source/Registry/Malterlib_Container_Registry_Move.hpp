@@ -32,12 +32,11 @@ namespace NMib::NContainer
 		if (this == &_Source)
 			return *this;
 
-		// The children this registry lets go of can own the source
-		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
-		{
-			if (pParent == this)
-				return *this = TCRegistry(fg_Move(_Source));
-		}
+		// What this registry or its parent lets go of can own the source. A source that owns this registry can't be moved into it, so it is copied.
+		if (fp_IsBelow(_Source))
+			return *this = TCRegistry(fg_Const(_Source));
+		else if (fp_SharesRoot(_Source))
+			return *this = TCRegistry(fg_Move(_Source));
 
 		if (mp_pParent && mp_ChildLink.f_IsInTree())
 			mp_pParent->mp_Children.f_Remove(this);
@@ -72,12 +71,11 @@ namespace NMib::NContainer
 		if (this == &_Source)
 			return *this;
 
-		// The children this registry lets go of can own the source
-		for (auto *pParent = _Source.mp_pParent; pParent; pParent = pParent->mp_pParent)
-		{
-			if (pParent == this)
-				return f_SetContents(TCRegistry(fg_Move(_Source)));
-		}
+		// What this registry or its parent lets go of can own the source. A source that owns this registry can't be moved into it, so it is copied.
+		if (fp_IsBelow(_Source))
+			return f_SetContents(TCRegistry(fg_Const(_Source)));
+		else if (fp_SharesRoot(_Source))
+			return f_SetContents(TCRegistry(fg_Move(_Source)));
 
 		mp_Data = fg_Move(_Source.mp_Data);
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
