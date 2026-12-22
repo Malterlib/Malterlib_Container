@@ -53,6 +53,16 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator, CPackedMapOptions t_Options>
 	struct TCPackedMap
 	{
+		static_assert
+			(
+				requires
+				{
+					t_CAllocator::mc_CanBeStatic;
+				}
+				, "The allocator has to say whether its memory can lie inside it"
+			)
+		;
+
 		using CKey = t_CKey;
 		using CValue = t_CValue;
 		using CRef = TCPackedMapRef<t_CKey, t_CValue>;

@@ -28,6 +28,16 @@ namespace NMib::NContainer
 	template <typename t_CKey, typename t_CValue, typename t_CCompare, typename t_CAllocator>
 	struct DMibEntryContainer(t_CValue) TCMap
 	{
+		static_assert
+			(
+				requires
+				{
+					t_CAllocator::mc_CanBeStatic;
+				}
+				, "The allocator has to say whether its memory can lie inside it"
+			)
+		;
+
 		using CKey = t_CKey;
 		using CValue = t_CValue;
 		using CValueNoRef = NTraits::TCRemoveReference<t_CValue>;

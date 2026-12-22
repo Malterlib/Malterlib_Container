@@ -224,6 +224,8 @@ namespace
 
 		auto operator = (CThrowingMoveAllocator const &_Other) -> CThrowingMoveAllocator & = default;
 		auto operator = (CThrowingMoveAllocator &&_Other) noexcept(false) -> CThrowingMoveAllocator & = default;
+
+		static constexpr aint mc_CanBeStatic = false;
 	};
 
 	CThrowingMoveAllocator::CThrowingMoveAllocator(CThrowingMoveAllocator &&_Other) noexcept(false)

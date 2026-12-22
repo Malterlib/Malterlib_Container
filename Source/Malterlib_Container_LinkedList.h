@@ -89,6 +89,16 @@ namespace NMib::NContainer
 	template <typename t_CData, typename t_CAllocator>
 	struct DMibEntryContainer(t_CData) TCLinkedList
 	{
+		static_assert
+			(
+				requires
+				{
+					t_CAllocator::mc_CanBeStatic;
+				}
+				, "The allocator has to say whether its memory can lie inside it"
+			)
+		;
+
 	private:
 		// Declared before the public section, which uses them.
 		using CMember = TCLinkedListMember<t_CData>;
