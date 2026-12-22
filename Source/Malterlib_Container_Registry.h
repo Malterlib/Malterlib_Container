@@ -100,8 +100,8 @@ namespace NMib::NContainer
 
 		struct CAVLCompare_TCRegistry
 		{
-			inline_small CRegistryKey const &operator () (TCRegistry const &_Left) const;
-			inline_small CRegistryKey &operator () (TCRegistry &_Left) const;
+			inline_small CRegistryKey const &operator () (DMibReturnsPart() TCRegistry const &_Left) const;
+			inline_small CRegistryKey &operator () (DMibReturnsPart() TCRegistry &_Left) const;
 			inline_small COrdering_Partial operator () (CRegistryKey const &_Left, CRegistryKey const &_Right) const;
 			template <typename tf_CKey>
 			inline_small COrdering_Partial operator () (CRegistryKey const &_Left, tf_CKey const &_Right) const;

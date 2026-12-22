@@ -6,7 +6,7 @@
 namespace NMib::NContainer
 {
 	template <typename t_CReturnType>
-	struct TCMapResult
+	struct DMibEntryView TCMapResult
 	{
 		mark_nodebug inline_small bool f_WasCreated() const;
 		mark_nodebug inline_small operator t_CReturnType ();

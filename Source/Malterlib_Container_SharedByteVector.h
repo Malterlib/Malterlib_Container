@@ -42,7 +42,7 @@ namespace NMib::NContainer
 		bool f_TryAppendContiguous(CSharedByteVector const &_Next);
 
 	private:
-		DMibOwnedPart uint8 const *mp_pData = nullptr;
+		DMibOwnedPart DMibSharedPart uint8 const *mp_pData = nullptr;
 		umint mp_nBytes = 0;
 		NStorage::TCSharedPointer<CVirtualDestroyBase const> mp_pOwner;
 	};
