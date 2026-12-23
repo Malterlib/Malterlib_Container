@@ -36,7 +36,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator, typename t_COptions>
-	t_CData &TCVector<t_CData, t_CAllocator, t_COptions>::f_Insert(t_CData &&_Data)
+	t_CData &TCVector<t_CData, t_CAllocator, t_COptions>::f_Insert(DMibKeepsCopyOfArgument t_CData &&_Data)
 	{
 		umint PrevLen = f_GetLen();
 		auto pData = mp_StaticData.m_pData;

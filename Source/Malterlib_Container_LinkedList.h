@@ -247,7 +247,7 @@ namespace NMib::NContainer
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData &_ToInsert);
-		DMibAddsEntry t_CData &f_Insert(t_CData &&_ToInsert);
+		DMibAddsEntry t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData const &_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert();
 

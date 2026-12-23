@@ -858,7 +858,7 @@ namespace NMib::NContainer
 	}
 
 	template <typename t_CData, typename t_CAllocator>
-	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_Insert(t_CData &&_ToInsert)
+	t_CData &TCLinkedList<t_CData, t_CAllocator>::f_Insert(DMibKeepsCopyOfArgument t_CData &&_ToInsert)
 	{
 		CMember *pData = fp_Create(fg_Move(_ToInsert));
 		mp_Data.m_List.f_Insert(pData);

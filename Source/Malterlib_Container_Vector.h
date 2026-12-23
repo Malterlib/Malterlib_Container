@@ -129,7 +129,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert();
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert(t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() inline_small t_CData &f_Insert(t_CData &_Data);
-		DMibRemovesEntries t_CData &f_Insert(t_CData &&_Data);
+		DMibRemovesEntries t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_Data);
 
 		template <typename tf_CType, typename ...tfp_CParams>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
