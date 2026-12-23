@@ -164,6 +164,27 @@ namespace
 				Registry.f_GetChild("Child")->f_SetContents(fg_Move(Registry));
 				DMibExpect(Registry.f_GetValue("Child/Child/Child/Key", ""), ==, "Value");
 			}
+
+			{
+				DMibTestPath("MoveAssign");
+				CRegistry Parent;
+				Parent.f_ParseStr("Child\n{\n\tKey Value\n}\n");
+
+				auto *pChild = Parent.f_GetChild("Child");
+				*pChild = fg_Move(Parent);
+				DMibExpect(pChild->f_GetValue("Child/Key", ""), ==, "Value");
+			}
+
+			{
+				DMibTestPath("Unrelated");
+				CRegistry Source;
+				Source.f_ParseStr("Other\n{\n\tKey OtherValue\n}\n");
+
+				Registry.f_GetChild("Child")->f_SetContents(Source);
+				DMibExpect(Registry.f_GetValue("Child/Other/Key", ""), ==, "OtherValue");
+				DMibExpect(Registry.f_GetChild("Child")->f_GetChild("Child"), ==, nullptr);
+				DMibExpect(Source.f_GetValue("Other/Key", ""), ==, "OtherValue");
+			}
 		};
 
 		DMibTestSuite("RegistryToItself")

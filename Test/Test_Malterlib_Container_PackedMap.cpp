@@ -2103,6 +2103,34 @@ namespace
 				fg_ExpectPackedMapValid(Map, "NonDefaultConstructibleKey");
 			};
 		};
+		DMibTestSuite("FindNeighbors")
+		{
+			TCPackedMap<int32, int32> Map;
+			auto const &ConstMap = Map;
+			for (int32 iKey = 0; iKey < 2000; ++iKey)
+				Map[iKey * 2] = iKey;
+
+			umint nWrong = 0;
+			for (int32 iKey = 1; iKey < 3998; iKey += 2)
+			{
+				auto *pBelow = ConstMap.f_FindLargestLessThanEqual(iKey);
+				auto *pAbove = ConstMap.f_FindSmallestGreaterThanEqual(iKey);
+				if (!pBelow || *pBelow != iKey / 2 || !pAbove || *pAbove != iKey / 2 + 1)
+					++nWrong;
+			}
+			DMibExpect(nWrong, ==, 0u);
+			DMibExpect(ConstMap.f_FindLargestLessThanEqual(-1), ==, nullptr);
+			DMibExpect(ConstMap.f_FindSmallestGreaterThanEqual(3999), ==, nullptr);
+
+			for (int32 iKey = 0; iKey < 2000; ++iKey)
+				Map.f_Remove(iKey * 2);
+
+			DMibExpect(ConstMap.f_FindSmallest(), ==, nullptr);
+			DMibExpect(ConstMap.f_FindLargest(), ==, nullptr);
+			DMibExpect(ConstMap.f_FindLargestLessThanEqual(5), ==, nullptr);
+			DMibExpect(ConstMap.f_FindSmallestGreaterThanEqual(5), ==, nullptr);
+		};
+
 		DMibTestSuite("CopyMove")
 		{
 			DMibTestCategory("Copy")
