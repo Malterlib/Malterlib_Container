@@ -308,18 +308,18 @@ namespace NMib::NContainer
 		;
 
 		template <typename tf_CKey, typename ...tfp_CParam>
-		DMibAddsEntry CUserData &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
+		DMibAddsEntry DMibReturnsPart() CUserData &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		template <typename tf_CKey, typename ...tfp_CParam>
 		DMibAddsEntry TCMapResult<CUserData &> operator () (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		template <typename tf_CKey>
-		DMibAddsEntry CUserData &f_Insert(tf_CKey &&_Key);
-		DMibAddsEntry CUserData &f_Insert(CNodeHandle &&_Node);
+		DMibAddsEntry DMibReturnsPart() CUserData &f_Insert(tf_CKey &&_Key);
+		DMibAddsEntry DMibReturnsPart() CUserData &f_Insert(CNodeHandle &&_Node);
 		CUserData &f_Insert(CNodeHandle const &_Node) = delete;
 		CUserData &f_Insert(CNodeHandle &_Node) = delete;
 
-		DMibAddsEntry CUserData &f_InsertOrAssign(CNodeHandle &&_Node);
+		DMibAddsEntry DMibReturnsPart() CUserData &f_InsertOrAssign(CNodeHandle &&_Node);
 		CUserData &f_InsertOrAssign(CNodeHandle const &_Node) = delete;
 		CUserData &f_InsertOrAssign(CNodeHandle &_Node) = delete;
 
@@ -329,25 +329,25 @@ namespace NMib::NContainer
 		DMibAddsEntry void f_BatchMapIfNotMapped(DMibRunsGivenFunctionInPlace tf_FDoInsert &&_fDoInsert);
 
 		template <typename tf_CKey>
-		CUserData const &operator [] (tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const &operator [] (tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
 		bool f_Exists(tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		CUserData const *f_FindEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindEqual(tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		DMibGivesEntry CUserData *f_FindEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindEqual(tf_CKey &&_Key);
 
 		template <typename tf_CKey>
-		DMibGivesEntry CUserData *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
-		CUserData const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		DMibGivesEntry CUserData *f_FindLargestLessThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindLargestLessThanEqual(tf_CKey &&_Key);
 		template <typename tf_CKey>
-		CUserData const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const;
 
 		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallest();
 		DMibReturnsPart() CUserData const *f_FindSmallest() const;

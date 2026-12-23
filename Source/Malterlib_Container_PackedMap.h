@@ -267,19 +267,19 @@ namespace NMib::NContainer
 		constexpr bool f_Exists(tf_CKey &&_Key) const noexcept;
 
 		template <typename tf_CKey>
-		constexpr t_CValue const *f_FindEqual(tf_CKey &&_Key) const noexcept;
+		DMibReturnsPart() constexpr t_CValue const *f_FindEqual(tf_CKey &&_Key) const noexcept;
 		template <typename tf_CKey>
-		constexpr t_CValue *f_FindEqual(tf_CKey &&_Key) noexcept;
+		DMibReturnsPart() constexpr t_CValue *f_FindEqual(tf_CKey &&_Key) noexcept;
 
 		template <typename tf_CKey>
-		constexpr t_CValue *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) noexcept;
+		DMibReturnsPart() constexpr t_CValue *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) noexcept;
 		template <typename tf_CKey>
-		constexpr t_CValue const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const noexcept;
+		DMibReturnsPart() constexpr t_CValue const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const noexcept;
 
 		template <typename tf_CKey>
-		constexpr t_CValue *f_FindLargestLessThanEqual(tf_CKey &&_Key) noexcept;
+		DMibReturnsPart() constexpr t_CValue *f_FindLargestLessThanEqual(tf_CKey &&_Key) noexcept;
 		template <typename tf_CKey>
-		constexpr t_CValue const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const noexcept;
+		DMibReturnsPart() constexpr t_CValue const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const noexcept;
 
 		DMibReturnsPart() constexpr t_CValue *f_FindSmallest() noexcept;
 		DMibReturnsPart() constexpr t_CValue const *f_FindSmallest() const noexcept;
@@ -354,14 +354,14 @@ namespace NMib::NContainer
 
 		// Same exception-safety guarantee as f_Insert().
 		template <typename tf_CKey, typename ...tfp_CParam>
-		constexpr t_CValue &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
+		DMibReturnsPart() constexpr t_CValue &operator [] (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		template <typename tf_CKey>
-		constexpr t_CValue const &operator [] (tf_CKey &&_Key) const;
+		DMibReturnsPart() constexpr t_CValue const &operator [] (tf_CKey &&_Key) const;
 
 		// Same exception-safety guarantee as f_Insert().
 		template <typename tf_CKey, typename ...tfp_CParam>
-		constexpr TCPackedMapResult<t_CKey, t_CValue> operator () (tf_CKey &&_Key, tfp_CParam && ...p_Params);
+		DMibReturnsPart() constexpr TCPackedMapResult<t_CKey, t_CValue> operator () (tf_CKey &&_Key, tfp_CParam && ...p_Params);
 
 		// Comparison operators
 		template <typename tf_CKey, typename tf_CValue, typename tf_CCompare, typename tf_CAllocator, CPackedMapOptions tf_Options>

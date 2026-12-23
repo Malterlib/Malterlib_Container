@@ -47,7 +47,7 @@ namespace NMib::NContainer
 		TCSet &operator = (tf_COther &&_Other);
 
 		template <typename tf_CKey>
-		DMibAddsEntry auto operator [] (tf_CKey &&_Key) -> typename CMap::CUserData &;
+		DMibAddsEntry DMibReturnsPart() auto operator [] (tf_CKey &&_Key) -> typename CMap::CUserData &;
 
 #ifdef DCompiler_MSVC_Workaround
 		template <typename tf_CContainer>

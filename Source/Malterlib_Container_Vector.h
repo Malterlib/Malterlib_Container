@@ -129,7 +129,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert();
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert(t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() inline_small t_CData &f_Insert(t_CData &_Data);
-		DMibRemovesEntries t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_Data);
 
 		template <typename tf_CType, typename ...tfp_CParams>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
@@ -149,7 +149,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertLast();
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertLast(t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertLast(t_CData &_Data);
-		DMibRemovesEntries t_CData &f_InsertLast(t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertLast(t_CData &&_Data);
 
 		template <typename tf_CType, typename ...tfp_CParams>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertLast(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
@@ -171,7 +171,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertFirst();
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertFirst(t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertFirst(t_CData &_Data);
-		DMibRemovesEntries t_CData &f_InsertFirst(t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertFirst(t_CData &&_Data);
 
 		DMibRemovesEntries DMibReturnsPart() t_CData *f_InsertFirst(t_CData const *_pData, umint _Len = 1);
 		DMibRemovesEntries DMibReturnsPart() t_CData *f_InsertFirst(t_CData *_pData, umint _Len = 1);
@@ -211,7 +211,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData *f_InsertBeforeMove(umint _Position, t_CData *_pData, umint _Len = 1);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(umint _Position, t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(umint _Position, t_CData &_Data);
-		DMibRemovesEntries t_CData &f_InsertBefore(umint _Position, t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(umint _Position, t_CData &&_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(umint _Position);
 
 		template <typename tf_CIterator, typename tf_CData, typename tf_CAllocator, typename tf_COptions>
@@ -231,7 +231,7 @@ namespace NMib::NContainer
 		template <typename tf_CIterator>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &_Data);
 		template <typename tf_CIterator>
-		DMibRemovesEntries t_CData &f_InsertBefore(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &&_Data);
 		template <typename tf_CIterator>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertBefore(TCVectorIterator<tf_CIterator> const &_iPosition);
 
@@ -248,7 +248,7 @@ namespace NMib::NContainer
 		DMibRemovesEntries DMibReturnsPart() t_CData *f_InsertAfterMove(umint _Position, t_CData *_pData, umint _Len = 1);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(umint _Position, t_CData const &_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(umint _Position, t_CData &_Data);
-		DMibRemovesEntries t_CData &f_InsertAfter(umint _Position, t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(umint _Position, t_CData &&_Data);
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(umint _Position);
 
 		template <typename tf_CIterator, typename tf_CData, typename tf_CAllocator, typename tf_COptions>
@@ -268,7 +268,7 @@ namespace NMib::NContainer
 		template <typename tf_CIterator>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &_Data);
 		template <typename tf_CIterator>
-		DMibRemovesEntries t_CData &f_InsertAfter(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(TCVectorIterator<tf_CIterator> const &_iPosition, t_CData &&_Data);
 		template <typename tf_CIterator>
 		DMibRemovesEntries DMibReturnsPart() t_CData &f_InsertAfter(TCVectorIterator<tf_CIterator> const &_iPosition);
 
@@ -446,7 +446,7 @@ namespace NMib::NContainer
 		template <typename tf_CType, typename ...tfp_CParams>
 		DMibRemovesEntries DMibReturnsPart() t_CData &fp_Insert(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams);
 		DMibRemovesEntries DMibReturnsPart() inline_never t_CData &fp_Insert(t_CData const &_Data);
-		DMibRemovesEntries inline_never t_CData &fp_Insert(t_CData &&_Data);
+		DMibRemovesEntries DMibReturnsPart() inline_never t_CData &fp_Insert(t_CData &&_Data);
 
 		template <typename tf_CAllocator, typename tf_CData>
 		static void fsp_DeleteAllAllocatorHelper(tf_CData *_pData);

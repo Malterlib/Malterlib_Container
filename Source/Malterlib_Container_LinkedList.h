@@ -200,7 +200,7 @@ namespace NMib::NContainer
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(CIterator const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, CIterator const &_InsertAfter);
-		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &&_ToInsert, CIterator const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, CIterator const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, CIterator const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, CIterator const &_InsertAfter);
@@ -212,7 +212,7 @@ namespace NMib::NContainer
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibCastsAwayConst t_CData const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
-		DMibAddsEntry t_CData &f_InsertAfter(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertAfter);
@@ -224,7 +224,7 @@ namespace NMib::NContainer
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(CIterator const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, CIterator const &_InsertBefore);
-		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, CIterator const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &&_ToInsert, CIterator const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, CIterator const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, CIterator const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, CIterator const &_InsertBefore);
@@ -236,7 +236,7 @@ namespace NMib::NContainer
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibCastsAwayConst t_CData const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
-		DMibAddsEntry t_CData &f_InsertBefore(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData &&_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const &_ToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(DMibUnlinksEntry t_CData *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertBefore(t_CData const *_pToInsert, DMibCastsAwayConst t_CData const &_InsertBefore);
@@ -247,7 +247,7 @@ namespace NMib::NContainer
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData &_ToInsert);
-		DMibAddsEntry t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(DMibKeepsCopyOfArgument t_CData &&_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(t_CData const &_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert();
 
@@ -266,7 +266,7 @@ namespace NMib::NContainer
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(t_CData &_ToInsert);
-		DMibAddsEntry t_CData &f_InsertFirst(t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(t_CData &&_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(t_CData const &_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst();
 
@@ -276,7 +276,7 @@ namespace NMib::NContainer
 		/////////////////////////////////////////////////////////////////////////////////////////////
 
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(t_CData &_ToInsert);
-		DMibAddsEntry t_CData &f_InsertLast(t_CData &&_ToInsert);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(t_CData &&_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast(t_CData const &_ToInsert);
 		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertLast();
 
@@ -291,9 +291,9 @@ namespace NMib::NContainer
 		DMibRemovesEntries t_CData f_Pop();
 
 		DMibRemovesEntries CNodeHandle f_Extract(DMibUnlinksEntry t_CData &_Member);
-		DMibAddsEntry t_CData &f_Insert(CNodeHandle &&_Handle);
-		DMibAddsEntry t_CData &f_InsertAfter(CNodeHandle &&_Handle, CIterator const &_InsertAfter);
-		DMibAddsEntry t_CData &f_InsertFirst(CNodeHandle &&_Handle);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_Insert(CNodeHandle &&_Handle);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertAfter(CNodeHandle &&_Handle, CIterator const &_InsertAfter);
+		DMibAddsEntry DMibReturnsPart() t_CData &f_InsertFirst(CNodeHandle &&_Handle);
 
 		DMibGivesEntry DMibReturnsPart() t_CData &f_GetFirst();
 		DMibReturnsPart() t_CData const &f_GetFirst() const;
