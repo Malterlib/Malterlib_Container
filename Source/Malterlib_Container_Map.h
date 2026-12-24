@@ -92,7 +92,7 @@ namespace NMib::NContainer
 
 		struct CKeys
 		{
-			CKeys(TCMap &_Map);
+			CKeys(DMibKeepsArgument TCMap &_Map);
 
 			DMibGivesEntry CKeyIterator f_GetIterator();
 			DMibGivesEntry CKeyIteratorReverse f_GetIteratorReverse();
@@ -146,7 +146,7 @@ namespace NMib::NContainer
 
 		struct CEntries
 		{
-			CEntries(TCMap &_Map);
+			CEntries(DMibKeepsArgument TCMap &_Map);
 
 			DMibGivesEntry CKeyValueIterator f_GetIterator();
 			DMibGivesEntry CKeyValueIteratorReverse f_GetIteratorReverse();
