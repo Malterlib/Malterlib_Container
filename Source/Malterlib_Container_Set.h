@@ -40,7 +40,7 @@ namespace NMib::NContainer
 		;
 
 		template <typename tf_COther>
-		TCSet(tf_COther &&_Other);
+		TCSet(DMibKeepsCopyOfArgument tf_COther &&_Other);
 		TCSet &operator = (TCSet &&_Other);
 		TCSet &operator = (TCSet const &_Other);
 		template <typename tf_COther>

@@ -330,14 +330,14 @@ namespace NMib::NContainer
 		};
 
 		template <typename tf_CType, typename ...tfp_CParams>
-		DMibAddsEntry CMember *fp_Create(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams)
+		DMibAddsEntry DMibFreshStorage CMember *fp_Create(TCConstruct<tf_CType, tfp_CParams...> &&_CreateParams)
 			requires (NTraits::cIsSame<tf_CType, t_CData> || NTraits::cIsVoid<tf_CType>) // Cannot override creation type
 		;
 
-		DMibAddsEntry CMember *fp_Create(t_CData &_ToInsert);
-		DMibAddsEntry CMember *fp_Create(t_CData &&_ToInsert);
-		DMibAddsEntry CMember *fp_Create(t_CData const &_ToInsert);
-		DMibAddsEntry CMember *fp_Create();
+		DMibAddsEntry DMibFreshStorage CMember *fp_Create(DMibKeepsCopyOfArgument t_CData &_ToInsert);
+		DMibAddsEntry DMibFreshStorage CMember *fp_Create(DMibKeepsCopyOfArgument t_CData &&_ToInsert);
+		DMibAddsEntry DMibFreshStorage CMember *fp_Create(t_CData const &_ToInsert);
+		DMibAddsEntry DMibFreshStorage CMember *fp_Create();
 
 		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() t_CData &_Data);
 		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() DMibCastsAwayConst t_CData const &_Data);
