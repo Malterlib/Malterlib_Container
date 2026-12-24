@@ -16,9 +16,7 @@ namespace
 		CElement(int _Value);
 
 		CStr m_Value;
-		TCVector<CElement> m_Vector;
 		TCMap<int, CElement> m_Map;
-		TCLinkedList<CElement> m_List;
 		TCPackedMap<int, CElement> m_PackedMap;
 	};
 
@@ -34,20 +32,6 @@ namespace
 
 	void CContainerAssignFromOwned_Tests::f_DoTests()
 	{
-		DMibTestSuite("VectorMove")
-		{
-			TCVector<CElement> Elements;
-			Elements.f_Insert(CElement(1));
-			Elements[0].m_Vector.f_Insert(CElement(2));
-			Elements[0].m_Vector.f_Insert(CElement(3));
-
-			Elements = fg_Move(Elements[0].m_Vector);
-
-			DMibAssert(Elements.f_GetLen(), ==, 2);
-			DMibExpect(Elements[0].m_Value, ==, CElement(2).m_Value);
-			DMibExpect(Elements[1].m_Value, ==, CElement(3).m_Value);
-		};
-
 		DMibTestSuite("MapMove")
 		{
 			TCMap<int, CElement> Elements;
@@ -60,18 +44,6 @@ namespace
 			DMibAssert(Elements.f_GetLen(), ==, 2);
 			DMibExpect(Elements[2].m_Value, ==, CElement(2).m_Value);
 			DMibExpect(Elements[3].m_Value, ==, CElement(3).m_Value);
-		};
-
-		DMibTestSuite("LinkedListMove")
-		{
-			TCLinkedList<CElement> Elements;
-			Elements.f_Insert(CElement(1));
-			Elements.f_GetFirst().m_List.f_Insert(CElement(2));
-
-			Elements = fg_Move(Elements.f_GetFirst().m_List);
-
-			DMibAssertFalse(Elements.f_IsEmpty());
-			DMibExpect(Elements.f_GetFirst().m_Value, ==, CElement(2).m_Value);
 		};
 
 		DMibTestSuite("PackedMapMove")
@@ -160,22 +132,6 @@ namespace
 			}
 
 			{
-				DMibTestPath("Move");
-				Registry.f_GetChild("Child")->f_SetContents(fg_Move(Registry));
-				DMibExpect(Registry.f_GetValue("Child/Child/Child/Key", ""), ==, "Value");
-			}
-
-			{
-				DMibTestPath("MoveAssign");
-				CRegistry Parent;
-				Parent.f_ParseStr("Child\n{\n\tKey Value\n}\n");
-
-				auto *pChild = Parent.f_GetChild("Child");
-				*pChild = fg_Move(Parent);
-				DMibExpect(pChild->f_GetValue("Child/Key", ""), ==, "Value");
-			}
-
-			{
 				DMibTestPath("Unrelated");
 				CRegistry Source;
 				Source.f_ParseStr("Other\n{\n\tKey OtherValue\n}\n");
@@ -197,12 +153,6 @@ namespace
 			{
 				DMibTestPath("Copy");
 				Registry = Alias;
-				DMibExpect(Registry.f_GetValue("Child/Key", ""), ==, "Value");
-			}
-
-			{
-				DMibTestPath("Move");
-				Registry = fg_Move(Alias);
 				DMibExpect(Registry.f_GetValue("Child/Key", ""), ==, "Value");
 			}
 		};

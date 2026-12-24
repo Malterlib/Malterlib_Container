@@ -486,8 +486,7 @@ namespace NMib::NContainer
 		}
 		else
 		{
-			// The elements this container lets go of can own the source, so they end last
-			TCLinkedList Old(fg_Move(*this));
+			f_Clear();
 			mp_Data = fg_Move(_Other.mp_Data);
 		}
 

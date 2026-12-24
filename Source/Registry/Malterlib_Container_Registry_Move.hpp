@@ -29,14 +29,8 @@ namespace NMib::NContainer
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::operator = (TCRegistry &&_Source) -> TCRegistry &
 	{
-		if (this == &_Source)
-			return *this;
-
-		// What this registry or its parent lets go of can own the source. A source that owns this registry can't be moved into it, so it is copied.
-		if (fp_IsBelow(_Source))
-			return *this = TCRegistry(fg_Const(_Source));
-		else if (fp_SharesRoot(_Source))
-			return *this = TCRegistry(fg_Move(_Source));
+		DMibFastCheck(this != &_Source);
+		DMibFastCheck(!fp_IsBelow(_Source)); // A registry can't be moved into what it owns
 
 		if (mp_pParent && mp_ChildLink.f_IsInTree())
 			mp_pParent->mp_Children.f_Remove(this);
@@ -46,6 +40,10 @@ namespace NMib::NContainer
 		else
 			mp_Key.f_Move(fg_Move(_Source.mp_Key));
 
+		// Taken over first, since what this registry and its parent let go of can own the source
+		mp_Data = fg_Move(_Source.mp_Data);
+		auto Children = fg_Move(_Source.mp_Children);
+
 		if (mp_pParent)
 		{
 			TCRegistry *pOldChild = mp_pParent->mp_Children.m_Tree.f_FindEqual(mp_Key);
@@ -54,9 +52,8 @@ namespace NMib::NContainer
 			mp_pParent->mp_Children.f_Insert(this);
 		}
 
-		mp_Data = fg_Move(_Source.mp_Data);
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
-		mp_Children = fg_Move(_Source.mp_Children);
+		mp_Children = fg_Move(Children);
 
 		for (auto &Child : mp_Children)
 			Child.mp_pParent = this;
@@ -68,18 +65,15 @@ namespace NMib::NContainer
 		requires cCompatibleRegistryFlags<t_CStr, t_Flags>
 	auto TCRegistry<t_CKey, t_CData, t_Flags, t_CStr>::f_SetContents(TCRegistry &&_Source) -> TCRegistry &
 	{
-		if (this == &_Source)
-			return *this;
+		DMibFastCheck(this != &_Source);
+		DMibFastCheck(!fp_IsBelow(_Source)); // A registry can't be moved into what it owns
 
-		// What this registry or its parent lets go of can own the source. A source that owns this registry can't be moved into it, so it is copied.
-		if (fp_IsBelow(_Source))
-			return f_SetContents(TCRegistry(fg_Const(_Source)));
-		else if (fp_SharesRoot(_Source))
-			return f_SetContents(TCRegistry(fg_Move(_Source)));
+		// Taken over first, since what this registry lets go of can own the source
+		auto Children = fg_Move(_Source.mp_Children);
 
 		mp_Data = fg_Move(_Source.mp_Data);
 		mp_Children.m_Tree.f_DeleteAllDefiniteType();
-		mp_Children = fg_Move(_Source.mp_Children);
+		mp_Children = fg_Move(Children);
 		auto Iter = mp_Children.f_GetIterator();
 		while (Iter)
 		{
