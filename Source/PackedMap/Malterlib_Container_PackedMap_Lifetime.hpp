@@ -520,8 +520,7 @@ namespace NMib::NContainer
 	constexpr auto TCPackedMap<t_CKey, t_CValue, t_CCompare, t_CAllocator, t_Options>::operator = (TCPackedMap &&_Other) -> TCPackedMap &
 		requires (!t_CAllocator::mc_CanBeStatic)
 	{
-		if (this == &_Other)
-			return *this;
+		DMibFastCheck(this != &_Other);
 
 		// The elements this container lets go of can own the source, so they end last
 		TCPackedMap Old(fg_Move(*this));
