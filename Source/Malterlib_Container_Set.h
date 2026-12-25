@@ -79,9 +79,9 @@ namespace NMib::NContainer
 #endif
 
 		template <typename tf_CThis>
-		DMibAddsEntry TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
+		DMibRemovesEntries TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibAddsEntry TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
+		DMibRemovesEntries TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
 		DMibKeepsEntries TCSet operator | (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
@@ -110,10 +110,10 @@ namespace NMib::NContainer
 		template <typename tf_CThis>
 		DMibKeepsEntries TCSet operator - (this tf_CThis &&_This, TCSet const &_Right);
 
-		DMibGivesEntry CIteratorDestructive f_GetIteratorDestructive() &&;
-		DMibGivesEntry CIteratorReverseDestructive f_GetIteratorReverseDestructive() &&;
-		DMibGivesEntry CIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive() &&;
-		DMibGivesEntry CIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive() &&;
+		DMibRemovesEntries CIteratorDestructive f_GetIteratorDestructive() &&;
+		DMibRemovesEntries CIteratorReverseDestructive f_GetIteratorReverseDestructive() &&;
+		DMibRemovesEntries CIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive() &&;
+		DMibRemovesEntries CIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive() &&;
 
 		template <typename tf_CFormatInto, typename tf_CFormatOptions>
 		void f_Format(tf_CFormatInto &o_FormatInto, tf_CFormatOptions const &_Options) const;

@@ -202,20 +202,20 @@ namespace NMib::NContainer
 		{
 			CKeysDestructive(TCMap &&_Map);
 
-			DMibGivesEntry CKeyIteratorDestructive f_GetIteratorDestructive();
-			DMibGivesEntry CKeyIteratorReverseDestructive f_GetIteratorReverseDestructive();
-			DMibGivesEntry CKeyIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
-			DMibGivesEntry CKeyIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
+			DMibRemovesEntries CKeyIteratorDestructive f_GetIteratorDestructive();
+			DMibRemovesEntries CKeyIteratorReverseDestructive f_GetIteratorReverseDestructive();
+			DMibRemovesEntries CKeyIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
+			DMibRemovesEntries CKeyIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
 		};
 
 		struct CEntriesDestructive : public CEntries
 		{
 			CEntriesDestructive(TCMap &&_Map);
 
-			DMibGivesEntry CKeyValueIteratorDestructive f_GetIteratorDestructive();
-			DMibGivesEntry CKeyValueIteratorReverseDestructive f_GetIteratorReverseDestructive();
-			DMibGivesEntry CKeyValueIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
-			DMibGivesEntry CKeyValueIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
+			DMibRemovesEntries CKeyValueIteratorDestructive f_GetIteratorDestructive();
+			DMibRemovesEntries CKeyValueIteratorReverseDestructive f_GetIteratorReverseDestructive();
+			DMibRemovesEntries CKeyValueIteratorBidirectionalDestructive f_GetIteratorBidirectionalDestructive();
+			DMibRemovesEntries CKeyValueIteratorBidirectionalReverseDestructive f_GetIteratorBidirectionalReverseDestructive();
 		};
 
 		struct CFormatOptions
@@ -383,9 +383,9 @@ namespace NMib::NContainer
 		DMibKeepsEntries TCMap operator - (this tf_CThis &&_This, TCMap const &_Right);
 
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibAddsEntry TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
+		DMibRemovesEntries TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibAddsEntry TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
+		DMibRemovesEntries TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
 
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
 		DMibRemovesEntries TCMap f_And(this tf_CThis &&_This, TCMap const &_Right);
@@ -423,11 +423,11 @@ namespace NMib::NContainer
 
 		DMibGivesEntry CEntries f_Entries() &;
 		CEntriesConst f_Entries() const &;
-		DMibGivesEntry CEntriesDestructive f_Entries() &&;
+		DMibRemovesEntries CEntriesDestructive f_Entries() &&;
 
 		DMibGivesEntry CKeys f_Keys() &;
 		CKeysConst f_Keys() const &;
-		DMibGivesEntry CKeysDestructive f_Keys() &&;
+		DMibRemovesEntries CKeysDestructive f_Keys() &&;
 
 		CIteratorConst f_GetIterator() const;
 		DMibGivesEntry CIterator f_GetIterator();
