@@ -342,7 +342,7 @@ namespace NMib::NContainer
 		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() t_CData &_Data);
 		DMibKeepsEntries DMibUnverified inline_always static CMember *fsp_MemberFromData(DMibReturnsPart() DMibCastsAwayConst t_CData const &_Data);
 
-		DMibRemovesEntries void fp_CopyFrom(TCLinkedList const &_Container);
+		DMibAddsEntry void fp_CopyFrom(TCLinkedList const &_Container);
 
 		CLocalData mp_Data;
 	};
