@@ -104,9 +104,9 @@ namespace NMib::NContainer::NPrivate
 
 		constexpr inline_always explicit operator bool () const;
 
-		inline_small CUserDataQualified *f_GetCurrent() const;
-		inline_small operator CUserDataQualified * () const;
-		inline_small CUserDataQualified *operator -> () const;
+		DMibReturnsReachable() inline_small CUserDataQualified *f_GetCurrent() const;
+		DMibReturnsReachable() inline_small operator CUserDataQualified * () const;
+		DMibReturnsReachable() inline_small CUserDataQualified *operator -> () const;
 
 		DMibKeepsEntries inline_small void operator ++ ();
 		DMibKeepsEntries inline_small void operator -- ()

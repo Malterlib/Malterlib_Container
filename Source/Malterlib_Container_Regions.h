@@ -14,7 +14,7 @@ namespace NMib::NContainer
 		TCRegionData();
 		TCRegionData(TCRegionData const &_Other);
 		TCRegionData(TCRegionData &&_Other);
-		t_CKey const &f_End() const;
+		DMibReturnsPart() t_CKey const &f_End() const;
 		t_CKey &f_End();
 		t_CRegionData &f_Data();
 		t_CRegionData const &f_Data() const;
@@ -57,7 +57,7 @@ namespace NMib::NContainer
 			CRegionData();
 			CRegionData(CRegionData const &_Other);
 			CRegionData(CRegionData &&_Other);
-			t_CKey const &f_Start() const;
+			DMibReturnsPart() t_CKey const &f_Start() const;
 		};
 
 		CMap mp_Regions;

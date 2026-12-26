@@ -80,7 +80,7 @@ namespace NMib::NContainer
 
 		TCLinkedListNodeHandle(t_CNode *_pNode, t_CAllocator &_Allocator);
 
-		t_CAllocator &fp_Allocator() const;
+		DMibReturnsReachable() t_CAllocator &fp_Allocator() const;
 
 		DMibOwnedPart t_CNode *mp_pNode = nullptr;
 		DMibNoUniqueAddress mutable CAllocatorStore mp_Allocator;
@@ -135,8 +135,8 @@ namespace NMib::NContainer
 			DMibRemovesEntries void f_Remove();
 			DMibRemovesEntries CNodeHandle f_ExtractNode();
 			inline_small t_CData *f_GetCurrent() const;
-			inline_small operator t_CData * () const;
-			inline_small t_CData *operator -> () const;
+			DMibReturnsReachable() inline_small operator t_CData * () const;
+			DMibReturnsReachable() inline_small t_CData *operator -> () const;
 			DMibKeepsEntries inline_small void operator ++ ();
 			DMibKeepsEntries inline_small void operator -- ();
 
@@ -157,8 +157,8 @@ namespace NMib::NContainer
 			DMibKeepsEntries inline_medium void f_Next();
 			DMibKeepsEntries inline_medium void f_Prev();
 			inline_small t_CData const *f_GetCurrent() const;
-			inline_small operator t_CData const * () const;
-			inline_small t_CData const *operator -> () const;
+			DMibReturnsReachable() inline_small operator t_CData const * () const;
+			DMibReturnsReachable() inline_small t_CData const *operator -> () const;
 			DMibKeepsEntries inline_small void operator ++ ();
 			DMibKeepsEntries inline_small void operator -- ();
 

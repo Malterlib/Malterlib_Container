@@ -164,10 +164,10 @@ namespace NMib::NContainer
 
 		DMibReturnsPart() inline_small CKey &f_Key() const noexcept;
 		DMibReturnsPart() inline_small CValue &f_Value() const noexcept;
-		inline_small CValue &operator * () const noexcept;
-		inline_small CValue *operator -> () const noexcept;
+		DMibReturnsPart() inline_small CValue &operator * () const noexcept;
+		DMibReturnsPart() inline_small CValue *operator -> () const noexcept;
 
-		t_CAllocator &f_GetAllocator() const;
+		DMibReturnsReachable() t_CAllocator &f_GetAllocator() const;
 
 	private:
 		template <typename t_CKey2, typename t_CValue2, typename t_CCompare2, typename t_CAllocator2>
@@ -178,7 +178,7 @@ namespace NMib::NContainer
 
 		TCMapNodeHandle(t_CNode *_pNode, t_CAllocator &_Allocator);
 
-		t_CAllocator &fp_Allocator() const;
+		DMibReturnsReachable() t_CAllocator &fp_Allocator() const;
 
 		DMibOwnedPart t_CNode *mp_pNode = nullptr;
 		DMibNoUniqueAddress mutable CAllocatorStore mp_Allocator;

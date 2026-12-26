@@ -345,7 +345,7 @@ namespace NMib::NContainer
 		constexpr bool f_Debug_Validate(NStr::CStr *_pOutError = nullptr) const;
 
 		// Stats access (only valid if mc_bStats is true)
-		constexpr CStats const &f_GetStats() const noexcept
+		DMibReturnsPart() constexpr CStats const &f_GetStats() const noexcept
 			requires (t_Options.m_bStats)
 		;
 		constexpr void f_ResetStats() noexcept

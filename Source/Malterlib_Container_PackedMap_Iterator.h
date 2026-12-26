@@ -80,7 +80,7 @@ namespace NMib::NContainer
 
 		constexpr inline_small operator bool () const noexcept;
 		constexpr inline_small CKeyRef operator * () const noexcept;
-		constexpr inline_small CKeyPtr operator -> () const noexcept;
+		DMibReturnsReachable() constexpr inline_small CKeyPtr operator -> () const noexcept;
 		constexpr inline_small TCPackedMapKeyIterator &operator ++ () noexcept;
 		constexpr inline_small TCPackedMapKeyIterator operator ++ (int) noexcept;
 		constexpr inline_small TCPackedMapKeyIterator &operator -- () noexcept;

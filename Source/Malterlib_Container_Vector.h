@@ -409,7 +409,7 @@ namespace NMib::NContainer
 		};
 
 		DMibRemovesEntries t_CAllocator &fp_Allocator();
-		t_CAllocator const &fp_Allocator() const;
+		DMibReturnsPart() t_CAllocator const &fp_Allocator() const;
 
 		DMibRemovesEntries void fp_FreeData(CVectorData *_pData);
 		DMibRemovesEntries CVectorData *fp_AllocData(umint _nObjects);
@@ -492,7 +492,7 @@ namespace NMib::NContainer
 		CByteVector &operator = (TCVector<uint8, NMemory::CAllocator_HeapSecure> const &_Other) = delete;
 
 		CSecureByteVector f_ToSecure() const; // Accept the risk of this
-		CByteVector const &f_ToInsecure() const &;
+		DMibReturnsPart() CByteVector const &f_ToInsecure() const &;
 		CByteVector &&f_ToInsecure() &&;
 		NStr::CStr f_ToString() const;
 		static CByteVector fs_FromString(NStr::CStr const &_String);
@@ -522,7 +522,7 @@ namespace NMib::NContainer
 		CSecureByteVector &operator = (TCVector<uint8, NMemory::CAllocator_HeapSecure> const &_Other) = delete;
 
 		CByteVector f_ToInsecure() const; // Accept the risk of this
-		CSecureByteVector const &f_ToSecure() const &;
+		DMibReturnsPart() CSecureByteVector const &f_ToSecure() const &;
 		CSecureByteVector &&f_ToSecure() &&;
 		NStr::CStrSecure f_ToString() const;
 		static CSecureByteVector fs_FromString(NStr::CStrSecure const &_String);

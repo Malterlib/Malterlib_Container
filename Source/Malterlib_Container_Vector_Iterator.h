@@ -14,8 +14,8 @@ namespace NMib::NContainer
 
 		inline_small TCVectorIterator &operator = (DMibKeepsArgument TCVectorIterator const &_iToCopy);
 		inline_small bool operator == (TCVectorIterator const &_iOther) const noexcept;
-		inline_small operator t_CIteratorData * () const;
-		inline_small t_CIteratorData *operator -> () const;
+		DMibReturnsReachable() inline_small operator t_CIteratorData * () const;
+		DMibReturnsReachable() inline_small t_CIteratorData *operator -> () const;
 		DMibKeepsEntries inline_small TCVectorIterator &operator ++ ();
 		DMibKeepsEntries inline_small TCVectorIterator &operator += (smint _Offset);
 

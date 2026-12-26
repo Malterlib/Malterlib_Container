@@ -257,7 +257,7 @@ namespace NMib::NContainer
 		bool f_DeleteChildNoPath(t_CKey const &_Name, bool _bDeleteEmptyParentDirs = false);
 		void f_DeleteAllChildren();
 		void f_MoveChild(DMibUnlinksEntry TCRegistry *_pChild, TCRegistry *_pAfter);
-		CTree const &f_GetChildren() const; // Only to be used for deleting iterators
+		DMibReturnsPart() CTree const &f_GetChildren() const; // Only to be used for deleting iterators
 		DMibReturnsPart() CTree &f_GetChildren();
 		template <typename tf_CData, typename tf_CStr>
 		DMibReturnsPart() TCRegistry const *f_GetChild(tf_CStr const &_Str, tf_CData const &_Data) const;
@@ -313,15 +313,15 @@ namespace NMib::NContainer
 		t_CStr f_GetPath() const;
 
 		template <bool tf_bSupportLocation = mc_bSupportLocation>
-		auto f_GetLocation() const -> TCEnableIf<tf_bSupportLocation, CLocation> const &;
+		DMibReturnsPart() auto f_GetLocation() const -> TCEnableIf<tf_bSupportLocation, CLocation> const &;
 		template <bool tf_bSupportLocation = mc_bSupportLocation>
 		auto f_SetLocation(CLocation const &_Location) -> TCEnableIf<tf_bSupportLocation>;
 		template <bool tf_bSupportLocation = mc_bSupportLocation && (t_Flags & ERegistryFlag_FullLocation) != 0>
-		auto f_GetValueLocation() const -> TCEnableIf<tf_bSupportLocation, NStr::TCParseLocation<t_CStr, true>> const &;
+		DMibReturnsPart() auto f_GetValueLocation() const -> TCEnableIf<tf_bSupportLocation, NStr::TCParseLocation<t_CStr, true>> const &;
 		template <bool tf_bSupportLocation = mc_bSupportLocation && (t_Flags & ERegistryFlag_FullLocation) != 0>
 		auto f_SetValueLocation(NStr::TCParseLocation<t_CStr, true> const &_Location) -> TCEnableIf<tf_bSupportLocation>;
 		template <bool tf_bSupportLocation = mc_bSupportLocation && (t_Flags & ERegistryFlag_FullLocation) != 0>
-		auto f_GetValueOrKeyLocation() const -> TCEnableIf<tf_bSupportLocation, NStr::TCParseLocation<t_CStr, true>> const &;
+		DMibReturnsPart() auto f_GetValueOrKeyLocation() const -> TCEnableIf<tf_bSupportLocation, NStr::TCParseLocation<t_CStr, true>> const &;
 
 		template <bool tf_bSupportWhiteSpace = mc_bSupportWhiteSpace>
 		auto f_GetForceEscapedKey() const -> TCEnableIf<tf_bSupportWhiteSpace, bool>;
