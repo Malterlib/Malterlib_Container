@@ -332,22 +332,22 @@ namespace NMib::NContainer
 		DMibReturnsPart() CUserData const &operator [] (tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		bool f_Exists(tf_CKey &&_Key) const;
+		bool f_Exists(DMibOnlyCompared tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		DMibReturnsPart() CUserData const *f_FindEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindEqual(DMibOnlyCompared tf_CKey &&_Key) const;
 		template <typename tf_CKey>
-		DMibGivesEntry DMibReturnsPart() CUserData *f_FindEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindEqual(DMibOnlyCompared tf_CKey &&_Key);
 
 		template <typename tf_CKey>
-		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallestGreaterThanEqual(DMibOnlyCompared tf_CKey &&_Key);
 		template <typename tf_CKey>
-		DMibReturnsPart() CUserData const *f_FindSmallestGreaterThanEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindSmallestGreaterThanEqual(DMibOnlyCompared tf_CKey &&_Key) const;
 
 		template <typename tf_CKey>
-		DMibGivesEntry DMibReturnsPart() CUserData *f_FindLargestLessThanEqual(tf_CKey &&_Key);
+		DMibGivesEntry DMibReturnsPart() CUserData *f_FindLargestLessThanEqual(DMibOnlyCompared tf_CKey &&_Key);
 		template <typename tf_CKey>
-		DMibReturnsPart() CUserData const *f_FindLargestLessThanEqual(tf_CKey &&_Key) const;
+		DMibReturnsPart() CUserData const *f_FindLargestLessThanEqual(DMibOnlyCompared tf_CKey &&_Key) const;
 
 		DMibGivesEntry DMibReturnsPart() CUserData *f_FindSmallest();
 		DMibReturnsPart() CUserData const *f_FindSmallest() const;
