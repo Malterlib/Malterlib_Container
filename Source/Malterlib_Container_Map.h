@@ -369,28 +369,28 @@ namespace NMib::NContainer
 		DMibRemovesEntries TCMap &operator -= (TCMap const &_Other);
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCMap f_Xor(this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_Xor(this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		DMibRemovesEntries TCMap f_Xor(this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_Xor(this tf_CThis &&_This, TCMap &&_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCMap operator ^ (this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap operator ^ (this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCMap operator ^ (this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap operator ^ (this tf_CThis &&_This, TCMap &&_Right);
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCMap f_Difference(this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_Difference(this tf_CThis &&_This, TCMap const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCMap operator - (this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap operator - (this tf_CThis &&_This, TCMap const &_Right);
 
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibRemovesEntries TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_Or(this tf_CThis &&_This, TCMap const &_Right);
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibRemovesEntries TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_Or(this tf_CThis &&_This, TCMap &&_Right);
 
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibRemovesEntries TCMap f_And(this tf_CThis &&_This, TCMap const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_And(this tf_CThis &&_This, TCMap const &_Right);
 		template <EMapOperationPolicy tf_Policy, typename tf_CThis>
-		DMibRemovesEntries TCMap f_And(this tf_CThis &&_This, TCMap &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCMap f_And(this tf_CThis &&_This, TCMap &&_Right);
 
 		DMibRemovesEntries void f_Remove(DMibCastsAwayConst CUserData *_pData)
 			requires (!NTraits::cIsReference<t_CValue>) //This function is not supported when mapping reference types

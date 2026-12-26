@@ -79,36 +79,36 @@ namespace NMib::NContainer
 #endif
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_Or(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_Or(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator | (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator | (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator | (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator | (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_And(this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_And(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_And(this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_And(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator & (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator & (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator & (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator & (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_Xor(this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_Xor(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_Xor(this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_Xor(this tf_CThis &&_This, TCSet &&_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator ^ (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator ^ (this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator ^ (this tf_CThis &&_This, TCSet &&_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator ^ (this tf_CThis &&_This, TCSet &&_Right);
 
 		template <typename tf_CThis>
-		DMibRemovesEntries TCSet f_Difference(this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet f_Difference(this tf_CThis &&_This, TCSet const &_Right);
 		template <typename tf_CThis>
-		DMibKeepsEntries TCSet operator - (this tf_CThis &&_This, TCSet const &_Right);
+		DMibKeepsEntriesIf(!NTraits::cIsRValueReference<tf_CThis &&>) TCSet operator - (this tf_CThis &&_This, TCSet const &_Right);
 
 		DMibRemovesEntries CIteratorDestructive f_GetIteratorDestructive() &&;
 		DMibRemovesEntries CIteratorReverseDestructive f_GetIteratorReverseDestructive() &&;
