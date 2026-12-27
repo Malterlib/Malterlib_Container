@@ -86,7 +86,14 @@ namespace NMib::NContainer
 		friend struct NMib::NStream::TCBinaryStreamTypeReference;
 
 		template <typename tf_CObjectType, typename tf_CAllocator, typename ...tfp_CParams>
-		friend tf_CObjectType *NMib::fg_ConstructObject(tf_CAllocator &&_Allocator, tfp_CParams && ...p_Params);
+		friend tf_CObjectType *NMib::fg_ConstructObject(tf_CAllocator &&_Allocator, tfp_CParams && ...p_Params)
+			requires (!NMib::NPrivate::cConstructsInHeldStorage<tf_CAllocator>)
+		;
+
+		template <typename tf_CObjectType, typename tf_CAllocator, typename ...tfp_CParams>
+		friend tf_CObjectType *NMib::fg_ConstructObject(tf_CAllocator &&_Allocator, tfp_CParams && ...p_Params)
+			requires (NMib::NPrivate::cConstructsInHeldStorage<tf_CAllocator>)
+		;
 
 		using CChar = typename t_CStr::CChar;
 
