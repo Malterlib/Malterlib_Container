@@ -676,6 +676,16 @@ namespace
 		return _Right <=> _Left;
 	}
 
+	struct CReverseStringCompare
+	{
+		auto operator () (CStr const &_Left, CStr const &_Right) const noexcept;
+	};
+
+	auto CReverseStringCompare::operator () (CStr const &_Left, CStr const &_Right) const noexcept
+	{
+		return _Right <=> _Left;
+	}
+
 	struct CSignedUnsignedIntCompare
 	{
 		auto operator () (int32 _Left, int32 _Right) const noexcept;
@@ -2407,6 +2417,57 @@ namespace
 				}
 				DMibExpect(iExpected, ==, 3);
 				fg_ExpectPackedMapValid(Destination, "TemplatedMoveAssignPreservesComparatorWhenKeyTypeDiffers");
+			};
+			DMibTestCategory("TemplatedMoveFallsBackWhenComparatorDiffers")
+			{
+				using CSourceMap = TCPackedMap<CStr, CStr, CSort_Default, CAllocator_Heap, CPackedMapOptions{.m_SegmentSize = 4, .m_MaxCapacityBits = 12}>;
+				using CDestinationMap = TCPackedMap<CStr, CStr, CReverseStringCompare, CAllocator_Heap, CPackedMapOptions{.m_SegmentSize = 8, .m_MaxCapacityBits = 12}>;
+
+				auto fFill = [](CSourceMap &o_Source)
+					{
+						o_Source.f_Insert("1", "10");
+						o_Source.f_Insert("2", "20");
+						o_Source.f_Insert("3", "30");
+					}
+				;
+
+				auto fExpectMoved = [](CSourceMap const &_Source, CDestinationMap const &_Destination)
+					{
+						DMibExpect(_Source.f_GetLen(), ==, 0);
+						DMibExpect(_Destination.f_GetLen(), ==, 3);
+
+						static constexpr ch8 const *c_Expected[] = {"3", "2", "1"};
+						umint iExpected = 0;
+						for (auto iEntry = _Destination.f_Entries().f_GetIterator(); iEntry; ++iEntry)
+						{
+							auto Entry = *iEntry;
+							DMibExpect(iExpected, <, 3)(ETestFlag_Aggregated);
+							DMibExpect(Entry.f_Key(), ==, CStr(c_Expected[iExpected]))(ETestFlag_Aggregated);
+							DMibExpect(Entry.f_Value(), ==, CStr(c_Expected[iExpected]) + "0")(ETestFlag_Aggregated);
+							++iExpected;
+						}
+						DMibExpect(iExpected, ==, 3);
+					}
+				;
+
+				{
+					DMibTestPath("Construct");
+					CSourceMap Source;
+					fFill(Source);
+
+					CDestinationMap Destination(fg_Move(Source));
+					fExpectMoved(Source, Destination);
+				}
+				{
+					DMibTestPath("Assign");
+					CSourceMap Source;
+					fFill(Source);
+
+					CDestinationMap Destination;
+					Destination.f_Insert(CStr("Replaced"), CStr("Value"));
+					Destination = fg_Move(Source);
+					fExpectMoved(Source, Destination);
+				}
 			};
 		};
 		DMibTestSuite("Comparison")
