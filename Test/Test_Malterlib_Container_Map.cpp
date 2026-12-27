@@ -282,7 +282,8 @@ namespace
 					auto *pValue = Testing.f_FindEqual("Key 7");
 					DMibAssertTrue(pValue);
 
-					auto Handle = Testing.f_Extract(pValue);
+					DMibCastsAwayConst auto &Value = *pValue; // The entry is taken out of the set it is in
+					auto Handle = Testing.f_Extract(&Value);
 					DMibExpectTrue(Handle);
 					DMibExpect(Testing.f_GetLen(), ==, 7);
 

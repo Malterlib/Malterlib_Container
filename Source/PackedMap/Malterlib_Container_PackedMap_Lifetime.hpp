@@ -386,7 +386,8 @@ namespace NMib::NContainer
 						for (auto Iter = _Other.f_Entries().f_GetIterator(); Iter; ++Iter)
 						{
 							auto Ref = *Iter;
-							_fInsert(fg_Move(const_cast<tf_CKey &>(Ref.f_Key())), fg_Move(Ref.f_Value()));
+							DMibCastsAwayConst auto &Key = Ref.f_Key(); // The source is cleared after this, so its keys can be moved from
+							_fInsert(fg_Move(const_cast<tf_CKey &>(Key)), fg_Move(Ref.f_Value()));
 						}
 					}
 				)
@@ -399,10 +400,11 @@ namespace NMib::NContainer
 			for (auto Iter = _Other.f_Entries().f_GetIterator(); Iter; ++Iter)
 			{
 				auto Ref = *Iter;
+				DMibCastsAwayConst auto &Key = Ref.f_Key(); // The source is cleared after this, so its keys can be moved from
 				if constexpr (NTraits::cIsSame<t_CKey, tf_CKey>)
-					f_Insert(fg_Move(const_cast<tf_CKey &>(Ref.f_Key())), fg_Move(Ref.f_Value()));
+					f_Insert(fg_Move(const_cast<tf_CKey &>(Key)), fg_Move(Ref.f_Value()));
 				else
-					f_Insert(t_CKey(fg_Move(const_cast<tf_CKey &>(Ref.f_Key()))), fg_Move(Ref.f_Value()));
+					f_Insert(t_CKey(fg_Move(const_cast<tf_CKey &>(Key))), fg_Move(Ref.f_Value()));
 			}
 		}
 
@@ -606,7 +608,8 @@ namespace NMib::NContainer
 						for (auto Iter = _Other.f_Entries().f_GetIterator(); Iter; ++Iter)
 						{
 							auto Ref = *Iter;
-							_fInsert(fg_Move(const_cast<tf_CKey &>(Ref.f_Key())), fg_Move(Ref.f_Value()));
+							DMibCastsAwayConst auto &Key = Ref.f_Key(); // The source is cleared after this, so its keys can be moved from
+							_fInsert(fg_Move(const_cast<tf_CKey &>(Key)), fg_Move(Ref.f_Value()));
 						}
 					}
 				)
@@ -620,10 +623,11 @@ namespace NMib::NContainer
 			for (auto Iter = _Other.f_Entries().f_GetIterator(); Iter; ++Iter)
 			{
 				auto Ref = *Iter;
+				DMibCastsAwayConst auto &Key = Ref.f_Key(); // The source is cleared after this, so its keys can be moved from
 				if constexpr (NTraits::cIsSame<t_CKey, tf_CKey>)
-					f_Insert(fg_Move(const_cast<tf_CKey &>(Ref.f_Key())), fg_Move(Ref.f_Value()));
+					f_Insert(fg_Move(const_cast<tf_CKey &>(Key)), fg_Move(Ref.f_Value()));
 				else
-					f_Insert(t_CKey(fg_Move(const_cast<tf_CKey &>(Ref.f_Key()))), fg_Move(Ref.f_Value()));
+					f_Insert(t_CKey(fg_Move(const_cast<tf_CKey &>(Key))), fg_Move(Ref.f_Value()));
 			}
 		}
 
